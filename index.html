@@ -602,6 +602,100 @@
     .lightbox-caption {
       display: none;
     }
+        /* Цены и бронирование */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .price-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-card.featured {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--card));
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0b0d12;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .price-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .price-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .price-value span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .price-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .price-list li { margin-bottom: 4px; }
+
+    .booking-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-panel h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .booking-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0 14px;
+    }
+
+    .booking-note {
+      margin: 0;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
      </style>
 </head>
 <body>
@@ -620,6 +714,7 @@
         <a href="#schedule">Расписание</a>
         <a href="#contacts">Контакты</a>
         <a href="#gallery">Галерея</a>
+        <a href="#pricing">Цены</a>
       </nav>
 
       <a href="#contacts" class="btn">Как добраться</a>
@@ -765,6 +860,70 @@
         </div>
       </div>
     </section>
+        <!-- ЦЕНЫ И БРОНИРОВАНИЕ -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Цены и бронирование</div>
+          <h2 class="section-title">Сколько стоит и как забронировать</h2>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Дневное посещение</h3>
+            <div class="price-value">350 ₽ <span>/ слот</span></div>
+            <p class="muted">С 12:00 до 17:00 — отличный вариант, чтобы спокойно начать партию.</p>
+            <ul class="price-list">
+              <li>Время: 12:00–17:00</li>
+              <li>Любая игра из библиотеки 200+</li>
+              <li>Помощь игромастера с правилами</li>
+            </ul>
+          </article>
+
+          <article class="price-card">
+            <h3>Вечернее посещение</h3>
+            <div class="price-value">350 ₽ <span>/ слот</span></div>
+            <p class="muted">С 17:00 до 22:00 — вечерние партии в тёплой компании.</p>
+            <ul class="price-list">
+              <li>Время: 17:00–22:00</li>
+              <li>Любая игра из библиотеки 200+</li>
+              <li>Помощь игромастера с правилами</li>
+            </ul>
+          </article>
+
+          <article class="price-card featured">
+            <div class="price-badge">Выгодно</div>
+            <h3>Полный день</h3>
+            <div class="price-value">500 ₽ <span>/ день</span></div>
+            <p class="muted">С 12:00 до 22:00 — играйте весь день без ограничений.</p>
+            <ul class="price-list">
+              <li>Время: 12:00–22:00</li>
+              <li>Выгоднее двух отдельных слотов</li>
+              <li>Любая игра из библиотеки 200+</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="booking-panel">
+          <h3>Как забронировать место</h3>
+          <p class="muted">
+            Напишите или позвоните заранее — подберём стол под количество человек.
+            Укажите дату, удобное время, сколько вас человек и во что хотите сыграть.
+          </p>
+
+          <div class="booking-actions">
+            <a href="tel:+79228067257" class="btn">Позвонить: +7 (922) 806-72-57</a>
+            <a href="https://vk.ru/club239419023" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Написать в ВК</a>
+          </div>
+
+          <p class="booking-note muted">
+            Прийти можно и без брони — если свободные столы есть, всегда рады.
+            Бронь держим 15 минут.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- ГАЛЕРЕЯ -->
     <section id="gallery">
       <div class="container">
