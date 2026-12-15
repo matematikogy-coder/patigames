@@ -412,6 +412,9 @@
       .hero-grid, .about-grid, .contacts-grid { grid-template-columns: 1fr; }
       .cards { grid-template-columns: 1fr; }
       .hero { padding: 56px 0 48px; }
+            .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 640px) {
@@ -420,6 +423,9 @@
       .hero-actions .btn { width: 100%; }
       .stats, .schedule-grid { grid-template-columns: 1fr; }
       section { padding: 48px 0; }
+            .gallery-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -441,7 +447,157 @@
   min-height: 280px;
   border: 0;
 }
-  </style>
+     /* Галерея */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      overflow: hidden;
+      cursor: zoom-in;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 14px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(180deg, transparent, rgba(10, 12, 20, 0.85));
+      pointer-events: none;
+    }
+
+    .gallery-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      background:
+        linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(245, 158, 11, 0.10));
+    }
+
+    .gallery-fallback small {
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    .gallery-item.no-image {
+      cursor: default;
+    }
+
+    .gallery-item.no-image img {
+      display: none;
+    }
+
+    .gallery-item.no-image .gallery-fallback {
+      display: grid;
+    }
+
+    /* Лайтбокс */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(8, 10, 16, 0.88);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: min(92vw, 1100px);
+      max-height: 84vh;
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(28, 34, 55, 0.9);
+      color: var(--text);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .lightbox-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 0 20px;
+    }
+     </style>
 </head>
 <body>
 
@@ -458,6 +614,7 @@
         <a href="#games">Игры</a>
         <a href="#schedule">Расписание</a>
         <a href="#contacts">Контакты</a>
+        <a href="#gallery">Галерея</a>
       </nav>
 
       <a href="#contacts" class="btn">Как добраться</a>
@@ -603,7 +760,53 @@
         </div>
       </div>
     </section>
+    <!-- ГАЛЕРЕЯ -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Галерея</div>
+          <h2 class="section-title">Как у нас внутри</h2>
+        </div>
 
+        <div class="gallery-grid">
+          <button type="button" class="gallery-item" data-label="Игровой зал">
+            <img src="photos/1.jpg" alt="Игровой зал клуба ПатиГеймс" loading="lazy">
+            <span class="gallery-fallback">Фото 1<br><small>photos/1.jpg</small></span>
+            <span class="gallery-caption">Игровой зал</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-label="Столы и настольные игры">
+            <img src="photos/2.jpg" alt="Столы и настольные игры" loading="lazy">
+            <span class="gallery-fallback">Фото 2<br><small>photos/2.jpg</small></span>
+            <span class="gallery-caption">Столы и игры</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-label="Компания за партией">
+            <img src="photos/3.jpg" alt="Компания за партией" loading="lazy">
+            <span class="gallery-fallback">Фото 3<br><small>photos/3.jpg</small></span>
+            <span class="gallery-caption">За партией</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-label="Библиотека игр">
+            <img src="photos/4.jpg" alt="Библиотека настольных игр" loading="lazy">
+            <span class="gallery-fallback">Фото 4<br><small>photos/4.jpg</small></span>
+            <span class="gallery-caption">Библиотека игр</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-label="Атмосфера клуба">
+            <img src="photos/5.jpg" alt="Атмосфера клуба" loading="lazy">
+            <span class="gallery-fallback">Фото 5<br><small>photos/5.jpg</small></span>
+            <span class="gallery-caption">Атмосфера</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-label="Игромастер за работой">
+            <img src="photos/6.jpg" alt="Игромастер объясняет правила" loading="lazy">
+            <span class="gallery-fallback">Фото 6<br><small>photos/6.jpg</small></span>
+            <span class="gallery-caption">Игромастер</span>
+          </button>
+        </div>
+      </div>
+    </section>
     <!-- КОНТАКТЫ -->
     <section id="contacts">
       <div class="container">
@@ -664,7 +867,12 @@
     </section>
 
   </main>
-
+  <!-- ЛАЙТБОКС -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+    <img src="" alt="" id="lightboxImg">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
   <footer class="footer">
     <div class="container footer-inner">
       <span>© <span id="year"></span> ПатиГеймс · Клуб настольных игр, Оренбург</span>
@@ -674,6 +882,58 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+        // Галерея: заглушки для отсутствующих фото + лайтбокс
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(src, alt, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      lightboxImg.src = '';
+    }
+
+    galleryItems.forEach((item) => {
+      const img = item.querySelector('img');
+
+      // Если файла нет — показываем аккуратную заглушку
+      img.addEventListener('error', () => {
+        item.classList.add('no-image');
+      });
+
+      // Если файл уже успел сломаться до навешивания обработчика
+      if (img.complete && img.naturalWidth === 0) {
+        item.classList.add('no-image');
+      }
+
+      item.addEventListener('click', () => {
+        if (item.classList.contains('no-image')) return;
+        openLightbox(img.src, img.alt, item.dataset.label || img.alt);
+      });
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
   </script>
 </body>
 </html>
