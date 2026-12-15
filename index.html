@@ -83,21 +83,18 @@
       border-radius: 8px;
     }
 
-    .brand-fallback {
-      color: var(--text);
-    }
-
+    .brand-fallback { color: var(--text); }
     .brand-fallback span { color: var(--accent); }
 
     .nav {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 18px;
     }
 
     .nav a {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       transition: color 0.2s ease;
     }
 
@@ -217,7 +214,7 @@
       text-align: center;
     }
 
-    .stat strong { display: block; font-size: 1.1rem; color: var(--text); }
+    .stat strong { display: block; font-size: 1.05rem; color: var(--text); }
     .stat span { color: var(--muted); font-size: 0.78rem; }
 
     /* Секции */
@@ -256,10 +253,7 @@
       gap: 24px;
     }
 
-    .facts {
-      display: grid;
-      gap: 12px;
-    }
+    .facts { display: grid; gap: 12px; }
 
     .fact {
       background: rgba(255, 255, 255, 0.03);
@@ -325,6 +319,7 @@
     }
 
     .schedule-card h3 { margin: 0 0 6px; font-size: 1.15rem; }
+
     .schedule-time {
       font-size: 1.6rem;
       font-weight: 800;
@@ -332,122 +327,87 @@
       margin: 6px 0 8px;
     }
 
-    /* Контакты */
-    .contacts-grid {
+    /* Цены */
+    .pricing-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 18px;
+      margin-bottom: 22px;
     }
 
-    .contact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 16px;
-      background: rgba(255, 255, 255, 0.03);
+    .price-card {
+      position: relative;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 12px;
-    }
-
-    .contact-item:last-child { margin-bottom: 0; }
-
-    .contact-icon {
-      width: 42px;
-      height: 42px;
-      flex: 0 0 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: rgba(139, 92, 246, 0.14);
-      border: 1px solid rgba(139, 92, 246, 0.3);
-      font-size: 1.1rem;
-    }
-
-    .contact-item strong { display: block; font-size: 0.95rem; }
-    .contact-item span, .contact-item a {
-      color: var(--muted);
-      font-size: 0.9rem;
-      word-break: break-word;
-    }
-
-    .contact-item a:hover { color: var(--accent); }
-
-    .map-placeholder {
-      height: 100%;
-      min-height: 240px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 24px;
-      border: 1px dashed var(--border);
       border-radius: var(--radius);
-      color: var(--muted);
-      background:
-        linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(245, 158, 11, 0.06));
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    /* Подвал */
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 26px 0 34px;
-      color: var(--muted);
-      font-size: 0.88rem;
+    .price-card.featured {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--card));
     }
 
-    .footer-inner {
+    .price-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0b0d12;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .price-card h3 { margin: 0; font-size: 1.1rem; }
+
+    .price-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .price-value span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .price-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .price-list li { margin-bottom: 4px; }
+
+    .booking-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-panel h3 { margin: 0 0 8px; font-size: 1.2rem; }
+
+    .booking-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      margin: 18px 0 14px;
     }
 
-    /* Адаптив */
-    @media (max-width: 900px) {
-      css
+    .booking-note { margin: 0; font-size: 0.88rem; }
 
-.map-wrap {
-  min-height: 320px;
-}
-      .hero-grid, .about-grid, .contacts-grid { grid-template-columns: 1fr; }
-      .cards { grid-template-columns: 1fr; }
-      .hero { padding: 56px 0 48px; }
-            .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .nav { display: none; }
-      .header-inner { min-height: 60px; }
-      .hero-actions .btn { width: 100%; }
-      .stats, .schedule-grid { grid-template-columns: 1fr; }
-      section { padding: 48px 0; }
-            .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-    .map-wrap {
-  height: 100%;
-  min-height: 280px;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--card);
-}
-
-.map-wrap iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 280px;
-  border: 0;
-}
-     /* Галерея */
+    /* Галерея */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -486,21 +446,11 @@
       transition: transform 0.35s ease;
     }
 
-    .gallery-item:hover img {
-      transform: scale(1.04);
-    }
+    .gallery-item:hover img { transform: scale(1.04); }
 
-    .gallery-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 28px 14px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #fff;
-      background: linear-gradient(180deg, transparent, rgba(10, 12, 20, 0.85));
-      pointer-events: none;
+    .gallery-caption,
+    .lightbox-caption {
+      display: none;
     }
 
     .gallery-fallback {
@@ -517,22 +467,11 @@
         linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(245, 158, 11, 0.10));
     }
 
-    .gallery-fallback small {
-      color: var(--muted);
-      opacity: 0.85;
-    }
+    .gallery-fallback small { color: var(--muted); opacity: 0.85; }
 
-    .gallery-item.no-image {
-      cursor: default;
-    }
-
-    .gallery-item.no-image img {
-      display: none;
-    }
-
-    .gallery-item.no-image .gallery-fallback {
-      display: grid;
-    }
+    .gallery-item.no-image { cursor: default; }
+    .gallery-item.no-image img { display: none; }
+    .gallery-item.no-image .gallery-fallback { display: grid; }
 
     /* Лайтбокс */
     .lightbox {
@@ -549,10 +488,7 @@
       transition: opacity 0.25s ease;
     }
 
-    .lightbox.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
 
     .lightbox img {
       max-width: min(92vw, 1100px);
@@ -587,119 +523,451 @@
       transform: scale(1.05);
     }
 
-    .lightbox-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 18px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 0 20px;
-    }
-        /* Убираем подписи к фото */
-    .gallery-caption,
-    .lightbox-caption {
-      display: none;
-    }
-        /* Цены и бронирование */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 22px;
+    /* Каталог игр */
+    .rental-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
     }
 
-    .price-card {
+    .rental-filters input[type="search"],
+    .rental-filters select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.92rem;
+      min-height: 44px;
+    }
+
+    .rental-filters input[type="search"] {
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+
+    .filter-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .filter-check input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-small {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      min-height: 44px;
+    }
+
+    .rental-count {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+    }
+
+    .rental-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .rental-card {
       position: relative;
+      display: flex;
+      flex-direction: column;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      overflow: hidden;
       box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      text-align: left;
+    }
+
+    .rental-card:hover,
+    .rental-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.6);
+      outline: none;
+    }
+
+    .rental-card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(245, 158, 11, 0.10));
+    }
+
+    .rental-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rental-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      color: var(--muted);
+      font-size: 2rem;
+    }
+
+    .rental-card.no-image .rental-fallback { display: grid; }
+    .rental-card.no-image img { display: none; }
+
+    .rental-card.is-unavailable .rental-card-media img {
+      filter: grayscale(0.45);
+      opacity: 0.8;
+    }
+
+    .rental-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .rental-badge.is-busy { background: #ef4444; }
+    .rental-badge.is-club { background: #6366f1; }
+    .rental-badge.is-none { background: #64748b; }
+
+    .rental-card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rental-card-body h3 { margin: 0; font-size: 1rem; }
+
+    .rental-card-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .rental-card-price {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .rental-card-price .muted { font-weight: 500; }
+
+    .rental-card-price--club {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rental-empty {
+      padding: 24px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    /* Окно игры */
+    .game-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(8, 10, 16, 0.88);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .game-modal.open { opacity: 1; pointer-events: auto; }
+
+    .game-modal-inner {
+      position: relative;
+      width: min(920px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .game-modal-media {
+      position: relative;
+      background: var(--bg-soft);
+      min-height: 240px;
+    }
+
+    .game-modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .game-modal-media .rental-fallback { display: none; }
+
+    .game-modal-body {
+      padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .price-card.featured {
-      border-color: rgba(245, 158, 11, 0.65);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--card));
+    .game-modal-body h3 {
+      margin: 0;
+      font-size: 1.4rem;
+      padding-right: 36px;
     }
 
-    .price-badge {
-      position: absolute;
-      top: 14px;
-      right: 14px;
+    .game-modal-body p { margin: 0; }
+
+    .game-modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .game-modal-meta span {
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--accent);
-      color: #0b0d12;
-      font-size: 0.75rem;
-      font-weight: 800;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.03);
     }
 
-    .price-card h3 {
-      margin: 0;
+    .game-modal-prices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .game-modal-prices > div {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .game-modal-prices strong {
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .game-modal-status {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .game-modal-status.is-rent { color: #22c55e; }
+    .game-modal-status.is-busy { color: #ef4444; }
+    .game-modal-status.is-club { color: #818cf8; }
+    .game-modal-status.is-none { color: #94a3b8; }
+
+    .game-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .game-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(28, 34, 55, 0.92);
+      color: var(--text);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .game-modal-close:hover { border-color: var(--accent); }
+
+    /* Контакты */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .contact-item:last-child { margin-bottom: 0; }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.3);
       font-size: 1.1rem;
     }
 
-    .price-value {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1.2;
-    }
+    .contact-item strong { display: block; font-size: 0.95rem; }
 
-    .price-value span {
+    .contact-item span,
+    .contact-item a {
+      color: var(--muted);
       font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--muted);
+      word-break: break-word;
     }
 
-    .price-list {
-      margin: 4px 0 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .contact-item a:hover { color: var(--accent); }
 
-    .price-list li { margin-bottom: 4px; }
-
-    .booking-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .map-wrap {
+      height: 100%;
+      min-height: 280px;
       border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
     }
 
-    .booking-panel h3 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
+    .map-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      border: 0;
     }
 
-    .booking-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 18px 0 14px;
-    }
-
-    .booking-note {
-      margin: 0;
+    /* Подвал */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 34px;
+      color: var(--muted);
       font-size: 0.88rem;
     }
 
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Адаптив */
     @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards,
       .pricing-grid {
         grid-template-columns: 1fr;
       }
+
+      .rental-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .game-modal-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 56px 0 48px; }
+
+      .map-wrap { min-height: 320px; }
     }
-     </style>
+
+    @media (max-width: 640px) {
+      .nav { display: none; }
+
+      .header-inner { min-height: 60px; }
+
+      .hero-actions .btn { width: 100%; }
+
+      .stats,
+      .schedule-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rental-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rental-filters > * {
+        flex: 1 1 100%;
+      }
+
+      .rental-filters select {
+        width: 100%;
+      }
+
+      section { padding: 48px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
 <body>
 
+  <!-- ШАПКА -->
   <header class="header">
     <div class="container header-inner">
       <a href="#top" class="brand">
@@ -712,12 +980,13 @@
         <a href="#about">О клубе</a>
         <a href="#games">Игры</a>
         <a href="#schedule">Расписание</a>
-        <a href="#contacts">Контакты</a>
-        <a href="#gallery">Галерея</a>
         <a href="#pricing">Цены</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#rental">Аренда</a>
+        <a href="#contacts">Контакты</a>
       </nav>
 
-      <a href="#contacts" class="btn">Как добраться</a>
+      <a href="#pricing" class="btn">Забронировать</a>
     </div>
   </header>
 
@@ -740,7 +1009,7 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#contacts" class="btn">Запланировать визит</a>
+            <a href="#pricing" class="btn">Запланировать визит</a>
             <a href="#games" class="btn btn-ghost">Во что поиграть</a>
           </div>
         </div>
@@ -759,9 +1028,9 @@
               <span>сб и вс</span>
             </div>
             <div class="stat">
-  <strong>Для всех</strong>
-  <span>рады каждому</span>
-</div>
+              <strong>Для всех</strong>
+              <span>рады каждому</span>
+            </div>
           </div>
         </aside>
       </div>
@@ -860,7 +1129,8 @@
         </div>
       </div>
     </section>
-        <!-- ЦЕНЫ И БРОНИРОВАНИЕ -->
+
+    <!-- ЦЕНЫ И БРОНИРОВАНИЕ -->
     <section id="pricing">
       <div class="container">
         <div class="section-head">
@@ -971,6 +1241,60 @@
         </div>
       </div>
     </section>
+
+    <!-- КАТАЛОГ ИГР -->
+    <section id="rental">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Каталог игр</div>
+          <h2 class="section-title">Во что поиграть и что взять с собой</h2>
+          <p class="muted" style="margin-top:8px;">
+            Здесь собраны игры клуба: часть можно взять домой в аренду,
+            а в остальные — поиграть в клубе. Выберите игру, чтобы увидеть подробности.
+          </p>
+        </div>
+
+        <div class="rental-filters">
+          <input type="search" id="rentalSearch" placeholder="Поиск по названию" aria-label="Поиск по названию">
+
+          <select id="filterPlayers" aria-label="Количество игроков">
+            <option value="any">Любое число игроков</option>
+            <option value="2">Для 2 игроков</option>
+            <option value="3-4">Для 3–4 игроков</option>
+            <option value="5+">Для 5 и больше</option>
+          </select>
+
+          <select id="filterTime" aria-label="Время партии">
+            <option value="any">Любое время</option>
+            <option value="30">До 30 минут</option>
+            <option value="60">30–60 минут</option>
+            <option value="60+">Больше часа</option>
+          </select>
+
+          <select id="filterMode" aria-label="Тип игры">
+            <option value="all">Все игры</option>
+            <option value="rent">Можно арендовать</option>
+            <option value="club">Только в клубе</option>
+          </select>
+
+          <label class="filter-check">
+            <input type="checkbox" id="filterAvailable">
+            Только доступные
+          </label>
+
+          <button type="button" id="resetFilters" class="btn btn-ghost btn-small">Сбросить</button>
+        </div>
+
+        <p class="rental-count muted" id="rentalCount"></p>
+
+        <div class="rental-grid" id="rentalGrid"></div>
+
+        <p class="rental-empty muted" id="rentalEmpty" hidden>
+          Ничего не нашлось. Попробуйте изменить фильтры.
+        </p>
+      </div>
+    </section>
+
     <!-- КОНТАКТЫ -->
     <section id="contacts">
       <div class="container">
@@ -1015,28 +1339,68 @@
           </div>
 
           <div class="map-wrap">
-  <iframe
-    src="https://yandex.ru/map-widget/v1/?ll=55.088996%2C51.762725&z=17&pt=55.088996,51.762725,pm2rdm&lang=ru_RU"
-    width="100%"
-    height="100%"
-    frameborder="0"
-    title="Карта: ПатиГеймс, Оренбург, ул. Чичерина, 28"
-    loading="lazy"
-    referrerpolicy="no-referrer-when-downgrade"
-    allowfullscreen>
-  </iframe>
-</div>
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ll=55.088996%2C51.762725&z=17&pt=55.088996,51.762725,pm2rdm&lang=ru_RU"
+              width="100%"
+              height="100%"
+              frameborder="0"
+              title="Карта: ПатиГеймс, Оренбург, ул. Чичерина, 28"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
+
   <!-- ЛАЙТБОКС -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
     <img src="" alt="" id="lightboxImg">
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
+
+  <!-- ОКНО ИГРЫ -->
+  <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+    <div class="game-modal-inner">
+      <button type="button" class="game-modal-close" id="gameModalClose" aria-label="Закрыть">×</button>
+
+      <div class="game-modal-media">
+        <img src="" alt="" id="gameModalImg">
+        <span class="rental-fallback" id="gameModalFallback" aria-hidden="true">🎲</span>
+      </div>
+
+      <div class="game-modal-body">
+        <h3 id="gameModalTitle"></h3>
+        <p class="muted" id="gameModalDesc"></p>
+
+        <div class="game-modal-meta" id="gameModalMeta"></div>
+
+        <div class="game-modal-prices">
+          <div>
+            <span class="muted">Аренда</span>
+            <strong id="gameModalRent"></strong>
+          </div>
+          <div>
+            <span class="muted">Залог</span>
+            <strong id="gameModalDeposit"></strong>
+          </div>
+        </div>
+
+        <div class="game-modal-status" id="gameModalStatus"></div>
+
+        <div class="game-modal-actions">
+          <a href="tel:+79228067257" class="btn">Позвонить</a>
+          <a href="https://vk.ru/club239419023" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Написать в ВК</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПОДВАЛ -->
   <footer class="footer">
     <div class="container footer-inner">
       <span>© <span id="year"></span> ПатиГеймс · Клуб настольных игр, Оренбург</span>
@@ -1044,9 +1408,12 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script>
+    // Текущий год
     document.getElementById('year').textContent = new Date().getFullYear();
-        // Галерея: заглушки для отсутствующих фото + лайтбокс
+
+    // ===== Галерея: заглушки + лайтбокс =====
     const galleryItems = document.querySelectorAll('.gallery-item');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
@@ -1071,12 +1438,10 @@
     galleryItems.forEach((item) => {
       const img = item.querySelector('img');
 
-      // Если файла нет — показываем аккуратную заглушку
       img.addEventListener('error', () => {
         item.classList.add('no-image');
       });
 
-      // Если файл уже успел сломаться до навешивания обработчика
       if (img.complete && img.naturalWidth === 0) {
         item.classList.add('no-image');
       }
@@ -1098,6 +1463,373 @@
         closeLightbox();
       }
     });
+
+    // ===== Каталог игр из локального games.csv =====
+    const SHEET_CSV_URL = "games.csv";
+
+    const rentalState = { search: "", players: "any", time: "any", mode: "all", onlyAvailable: false };
+
+    const rentalGrid = document.getElementById("rentalGrid");
+    const rentalEmpty = document.getElementById("rentalEmpty");
+    const rentalCount = document.getElementById("rentalCount");
+    const rentalSearch = document.getElementById("rentalSearch");
+    const filterPlayers = document.getElementById("filterPlayers");
+    const filterTime = document.getElementById("filterTime");
+    const filterMode = document.getElementById("filterMode");
+    const filterAvailable = document.getElementById("filterAvailable");
+    const resetFilters = document.getElementById("resetFilters");
+
+    const gameModal = document.getElementById("gameModal");
+    const gameModalClose = document.getElementById("gameModalClose");
+    const gameModalImg = document.getElementById("gameModalImg");
+    const gameModalFallback = document.getElementById("gameModalFallback");
+
+    function getGames() {
+      return Array.isArray(window.GAMES) ? window.GAMES : [];
+    }
+
+    function escHtml(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    function formatMoney(value) {
+      return new Intl.NumberFormat("ru-RU").format(Number(value) || 0) + " ₽";
+    }
+
+    function parseBoolDefaultTrue(value) {
+      if (value === undefined || value === null || String(value).trim() === "") return true;
+      const v = String(value).trim().toUpperCase();
+      return v === "TRUE" || v === "1" || v === "ДА";
+    }
+
+    function isRentable(game) {
+      if (game.rentable === undefined || game.rentable === null || game.rentable === "") return true;
+      if (typeof game.rentable === "boolean") return game.rentable;
+      return parseBoolDefaultTrue(game.rentable);
+    }
+
+    function isAvailable(game) {
+      if (game.available === undefined || game.available === null || game.available === "") return true;
+      if (typeof game.available === "boolean") return game.available;
+      return parseBoolDefaultTrue(game.available);
+    }
+
+    function gameStatus(game) {
+      const rentable = isRentable(game);
+      const available = isAvailable(game);
+
+      if (rentable && available) {
+        return { key: "rent", label: "Можно арендовать", cls: "is-rent" };
+      }
+      if (rentable && !available) {
+        return { key: "busy", label: "Забронирована", cls: "is-busy" };
+      }
+      if (!rentable && available) {
+        return { key: "club", label: "Только в клубе", cls: "is-club" };
+      }
+      return { key: "none", label: "Нет в наличии", cls: "is-none" };
+    }
+
+    function matchesPlayers(game) {
+      const min = Number(game.minPlayers) || 1;
+      const max = Number(game.maxPlayers) || min;
+
+      if (rentalState.players === "2") return min <= 2 && max >= 2;
+      if (rentalState.players === "3-4") return max >= 3 && min <= 4;
+      if (rentalState.players === "5+") return max >= 5;
+      return true;
+    }
+
+    function matchesTime(game) {
+      const t = Number(game.playTimeMin) || 0;
+
+      if (rentalState.time === "30") return t > 0 && t <= 30;
+      if (rentalState.time === "60") return t > 30 && t <= 60;
+      if (rentalState.time === "60+") return t > 60;
+      return true;
+    }
+
+    function renderRental() {
+      if (!rentalGrid) return;
+
+      const games = getGames();
+
+      if (!games.length) {
+        rentalGrid.innerHTML = "";
+        rentalCount.textContent = "";
+        rentalEmpty.hidden = false;
+        rentalEmpty.textContent = "Список игр пока не заполнен. Добавьте игры в games.csv.";
+        return;
+      }
+
+      const query = rentalState.search.trim().toLowerCase();
+
+      const list = games.filter((game) => {
+        if (query && !String(game.title || "").toLowerCase().includes(query)) return false;
+        if (!matchesPlayers(game)) return false;
+        if (!matchesTime(game)) return false;
+
+        const rentable = isRentable(game);
+        if (rentalState.mode === "rent" && !rentable) return false;
+        if (rentalState.mode === "club" && rentable) return false;
+        if (rentalState.onlyAvailable && !isAvailable(game)) return false;
+        return true;
+      });
+
+      rentalCount.textContent = `Показано ${list.length} из ${games.length} игр`;
+      rentalEmpty.hidden = list.length !== 0;
+
+      rentalGrid.innerHTML = list.map((game) => {
+        const status = gameStatus(game);
+        const players = `${game.minPlayers ?? "?"}–${game.maxPlayers ?? "?"} игроков`;
+        const time = game.playTimeLabel || (game.playTimeMin ? `${game.playTimeMin} мин` : "");
+        const meta = [players, time, game.age ? `${game.age}` : ""].filter(Boolean).join(" · ");
+
+        const isRent = status.key === "rent";
+        const isClub = status.key === "club";
+        const isBusy = status.key === "busy" || status.key === "none";
+
+        const badge = isRent
+          ? ""
+          : `<span class="rental-badge ${status.cls}">${status.label}</span>`;
+
+        const priceLine = (isClub || status.key === "none")
+          ? `<p class="rental-card-price rental-card-price--club">${isClub ? "Играть в клубе" : "Нет в наличии"}</p>`
+          : `<p class="rental-card-price">Аренда ${formatMoney(game.rentPrice)} <span class="muted">· залог ${formatMoney(game.deposit)}</span></p>`;
+
+        return `
+          <article class="rental-card${isBusy ? " is-unavailable" : ""}" data-id="${escHtml(game.id)}" role="button" tabindex="0" aria-label="${escHtml(game.title)} — подробнее">
+            <div class="rental-card-media">
+              <img src="${escHtml(game.image || "")}" alt="${escHtml(game.title || "")}" loading="lazy">
+              <span class="rental-fallback" aria-hidden="true">🎲</span>
+              ${badge}
+            </div>
+            <div class="rental-card-body">
+              <h3>${escHtml(game.title)}</h3>
+              <p class="rental-card-meta">${escHtml(meta)}</p>
+              ${priceLine}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      rentalGrid.querySelectorAll(".rental-card").forEach((card) => {
+        const img = card.querySelector("img");
+
+        if (img) {
+          const markNoImage = () => card.classList.add("no-image");
+          img.addEventListener("error", markNoImage);
+          if (img.complete && img.naturalWidth === 0) markNoImage();
+        }
+
+        const open = () => openGameModal(card.dataset.id);
+
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    function openGameModal(id) {
+      const games = getGames();
+      const game = games.find((item) => String(item.id) === String(id));
+      if (!game) return;
+
+      const status = gameStatus(game);
+      const rentable = isRentable(game);
+
+      document.getElementById("gameModalTitle").textContent = game.title || "";
+      document.getElementById("gameModalDesc").textContent = game.description || "";
+
+      gameModalImg.style.display = "";
+      gameModalFallback.style.display = "none";
+
+      if (game.image) {
+        gameModalImg.src = game.image;
+        gameModalImg.alt = game.title || "";
+        gameModalImg.onerror = () => {
+          gameModalImg.style.display = "none";
+          gameModalFallback.style.display = "grid";
+        };
+      } else {
+        gameModalImg.style.display = "none";
+        gameModalFallback.style.display = "grid";
+      }
+
+      const metaItems = [
+        `${game.minPlayers ?? "?"}–${game.maxPlayers ?? "?"} игроков`,
+        game.playTimeLabel || (game.playTimeMin ? `${game.playTimeMin} мин` : ""),
+        game.age ? `Возраст ${game.age}` : ""
+      ].filter(Boolean);
+
+      document.getElementById("gameModalMeta").innerHTML = metaItems
+        .map((item) => `<span>${escHtml(item)}</span>`)
+        .join("");
+
+      const pricesBlock = document.querySelector(".game-modal-prices");
+
+      if (rentable) {
+        if (pricesBlock) pricesBlock.style.display = "";
+        document.getElementById("gameModalRent").textContent = formatMoney(game.rentPrice);
+        document.getElementById("gameModalDeposit").textContent = formatMoney(game.deposit);
+      } else {
+        if (pricesBlock) pricesBlock.style.display = "none";
+      }
+
+      const statusEl = document.getElementById("gameModalStatus");
+      let statusText = status.label;
+
+      if (status.key === "rent") statusText = "Свободна — можно бронировать";
+      if (status.key === "busy") statusText = "Забронирована — уточните наличие";
+      if (status.key === "club") statusText = "Только в клубе — можно прийти и поиграть";
+      if (status.key === "none") statusText = "Сейчас нет в наличии";
+
+      statusEl.textContent = statusText;
+      statusEl.className = "game-modal-status " + status.cls;
+
+      gameModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      gameModalClose.focus();
+    }
+
+    function closeGameModal() {
+      gameModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    if (rentalSearch) {
+      rentalSearch.addEventListener("input", (e) => {
+        rentalState.search = e.target.value;
+        renderRental();
+      });
+    }
+
+    if (filterPlayers) {
+      filterPlayers.addEventListener("change", (e) => {
+        rentalState.players = e.target.value;
+        renderRental();
+      });
+    }
+
+    if (filterTime) {
+      filterTime.addEventListener("change", (e) => {
+        rentalState.time = e.target.value;
+        renderRental();
+      });
+    }
+
+    if (filterMode) {
+      filterMode.addEventListener("change", (e) => {
+        rentalState.mode = e.target.value;
+        renderRental();
+      });
+    }
+
+    if (filterAvailable) {
+      filterAvailable.addEventListener("change", (e) => {
+        rentalState.onlyAvailable = e.target.checked;
+        renderRental();
+      });
+    }
+
+    if (resetFilters) {
+      resetFilters.addEventListener("click", () => {
+        rentalState.search = "";
+        rentalState.players = "any";
+        rentalState.time = "any";
+        rentalState.mode = "all";
+        rentalState.onlyAvailable = false;
+
+        if (rentalSearch) rentalSearch.value = "";
+        if (filterPlayers) filterPlayers.value = "any";
+        if (filterTime) filterTime.value = "any";
+        if (filterMode) filterMode.value = "all";
+        if (filterAvailable) filterAvailable.checked = false;
+
+        renderRental();
+      });
+    }
+
+    if (gameModalClose) {
+      gameModalClose.addEventListener("click", closeGameModal);
+    }
+
+    if (gameModal) {
+      gameModal.addEventListener("click", (event) => {
+        if (event.target === gameModal) closeGameModal();
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && gameModal.classList.contains("open")) {
+        closeGameModal();
+      }
+    });
+
+    async function loadGamesFromCsv() {
+      try {
+        if (typeof Papa === "undefined") {
+          throw new Error("Papa Parse не загрузился");
+        }
+
+        const response = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const csvText = await response.text();
+
+        const result = Papa.parse(csvText, {
+          header: true,
+          skipEmptyLines: true,
+          delimiter: "",
+          transformHeader: (h) => h.replace(/^\uFEFF/, "").trim(),
+        });
+
+        if (result.errors && result.errors.length) {
+          console.warn("Ошибки парсинга CSV:", result.errors);
+        }
+
+        const games = result.data.map((row) => ({
+          id: String(row.id || "").trim(),
+          title: String(row.title || "").trim(),
+          image: String(row.image || "").trim(),
+          description: String(row.description || "").trim(),
+          size: String(row.size || "").trim(),
+          rentable: parseBoolDefaultTrue(row.rentable),
+          available: parseBoolDefaultTrue(row.available),
+          rentPrice: Number(row.rentPrice) || 0,
+          deposit: Number(row.deposit) || 0,
+          minPlayers: Number(row.minPlayers) || 1,
+          maxPlayers: Number(row.maxPlayers) || 1,
+          playTimeMin: Number(row.playTimeMin) || 0,
+          playTimeLabel: String(row.playTimeLabel || "").trim(),
+          age: String(row.age || "").trim(),
+        }));
+
+        window.GAMES = games;
+        renderRental();
+      } catch (error) {
+        console.error("Не удалось загрузить игры из games.csv:", error);
+
+        rentalEmpty.hidden = false;
+        rentalEmpty.textContent =
+          "Не удалось загрузить каталог игр. Проверьте, что games.csv лежит рядом с index.html, и откройте сайт через Live Server или GitHub Pages.";
+      }
+    }
+
+    loadGamesFromCsv();
   </script>
 </body>
 </html>
