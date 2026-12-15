@@ -982,7 +982,7 @@
         <a href="#schedule">Расписание</a>
         <a href="#pricing">Цены</a>
         <a href="#gallery">Галерея</a>
-        <a href="#rental">Аренда</a>
+        <a href="rental.html">Аренда</a>
         <a href="#contacts">Контакты</a>
       </nav>
 
@@ -1239,59 +1239,6 @@
             <span class="gallery-caption">Игромастер</span>
           </button>
         </div>
-      </div>
-    </section>
-
-    <!-- КАТАЛОГ ИГР -->
-    <section id="rental">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Каталог игр</div>
-          <h2 class="section-title">Во что поиграть и что взять с собой</h2>
-          <p class="muted" style="margin-top:8px;">
-            Здесь собраны игры клуба: часть можно взять домой в аренду,
-            а в остальные — поиграть в клубе. Выберите игру, чтобы увидеть подробности.
-          </p>
-        </div>
-
-        <div class="rental-filters">
-          <input type="search" id="rentalSearch" placeholder="Поиск по названию" aria-label="Поиск по названию">
-
-          <select id="filterPlayers" aria-label="Количество игроков">
-            <option value="any">Любое число игроков</option>
-            <option value="2">Для 2 игроков</option>
-            <option value="3-4">Для 3–4 игроков</option>
-            <option value="5+">Для 5 и больше</option>
-          </select>
-
-          <select id="filterTime" aria-label="Время партии">
-            <option value="any">Любое время</option>
-            <option value="30">До 30 минут</option>
-            <option value="60">30–60 минут</option>
-            <option value="60+">Больше часа</option>
-          </select>
-
-          <select id="filterMode" aria-label="Тип игры">
-            <option value="all">Все игры</option>
-            <option value="rent">Можно арендовать</option>
-            <option value="club">Только в клубе</option>
-          </select>
-
-          <label class="filter-check">
-            <input type="checkbox" id="filterAvailable">
-            Только доступные
-          </label>
-
-          <button type="button" id="resetFilters" class="btn btn-ghost btn-small">Сбросить</button>
-        </div>
-
-        <p class="rental-count muted" id="rentalCount"></p>
-
-        <div class="rental-grid" id="rentalGrid"></div>
-
-        <p class="rental-empty muted" id="rentalEmpty" hidden>
-          Ничего не нашлось. Попробуйте изменить фильтры.
-        </p>
       </div>
     </section>
 
@@ -1813,7 +1760,7 @@
           deposit: Number(row.deposit) || 0,
           minPlayers: Number(row.minPlayers) || 1,
           maxPlayers: Number(row.maxPlayers) || 1,
-          playTimeMin: Number(row.playTimeMin) || 0,
+          playTimeMin: Number(row.playTimeMin) || 0,<!-- КАТАЛОГ ИГР -->
           playTimeLabel: String(row.playTimeLabel || "").trim(),
           age: String(row.age || "").trim(),
         }));
@@ -1822,14 +1769,14 @@
         renderRental();
       } catch (error) {
         console.error("Не удалось загрузить игры из games.csv:", error);
-
+<!-- КАТАЛОГ ИГР -->
         rentalEmpty.hidden = false;
         rentalEmpty.textContent =
           "Не удалось загрузить каталог игр. Проверьте, что games.csv лежит рядом с index.html, и откройте сайт через Live Server или GitHub Pages.";
       }
     }
 
-    loadGamesFromCsv();
+    if (document.getElementById("rentalGrid")) loadGamesFromCsv();
   </script>
 </body>
 </html>
