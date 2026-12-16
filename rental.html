@@ -485,6 +485,49 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
+        /* Кнопка «Наверх» */
+    .to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .to-top:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      .to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 44px;
+        height: 44px;
+      }
+    }
   </style>
   <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -621,7 +664,7 @@
       </div>
     </div>
   </div>
-
+  <button type="button" class="to-top" id="toTop" aria-label="Наверх">↑</button>
   <footer class="footer">
     <div class="container footer-inner">
       <span>© <span id="year"></span> ПатиГеймс · Аренда настольных игр</span>
@@ -999,6 +1042,25 @@
     }
 
     loadGamesFromCsv();
+        // Кнопка «Наверх»
+    const toTop = document.getElementById("toTop");
+
+    if (toTop) {
+      const toggleToTop = () => {
+        if (window.scrollY > 400) {
+          toTop.classList.add("visible");
+        } else {
+          toTop.classList.remove("visible");
+        }
+      };
+
+      window.addEventListener("scroll", toggleToTop, { passive: true });
+      toggleToTop();
+
+      toTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
   </script>
 </body>
 </html>
