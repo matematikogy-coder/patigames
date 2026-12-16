@@ -7,6 +7,20 @@
   <title>Аренда игр — ПатиГеймс</title>
   <link rel="icon" href="logo.jpg">
 
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115143563', 'ym');
+
+      ym(115143563, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115143563" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+
   <style>
     :root {
       --bg: #121626;
@@ -61,11 +75,12 @@
     }
 
     .header-inner {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 68px;
+      min-height: 84px;
     }
 
     .brand {
@@ -78,9 +93,9 @@
     }
 
     .brand-logo {
-      height: 44px;
+      height: 64px;
       width: auto;
-      border-radius: 8px;
+      border-radius: 10px;
     }
 
     .brand-fallback { color: var(--text); }
@@ -136,6 +151,35 @@
       min-height: 44px;
     }
 
+    /* Кнопка мобильного меню */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--text);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-toggle.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
     section { padding: 56px 0; }
 
     .section-head { margin-bottom: 28px; }
@@ -156,6 +200,26 @@
     }
 
     .muted { color: var(--muted); }
+
+    /* Хлебные крошки */
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .breadcrumbs a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .breadcrumbs a:hover { color: var(--accent); }
+
+    .breadcrumbs span[aria-current="page"] { color: var(--text); }
 
     /* Фильтры */
     .rental-filters {
@@ -453,39 +517,7 @@
 
     .game-modal-close:hover { border-color: var(--accent); }
 
-    /* Подвал */
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 26px 0 34px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    @media (max-width: 900px) {
-      .rental-grid { grid-template-columns: repeat(2, 1fr); }
-      .game-modal-inner { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 640px) {
-      .nav { display: none; }
-      .header-inner { min-height: 60px; }
-      .rental-grid { grid-template-columns: 1fr; }
-      .rental-filters > * { flex: 1 1 100%; }
-      .rental-filters select { width: 100%; }
-      section { padding: 40px 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-        /* Кнопка «Наверх» */
+    /* Кнопка «Наверх» */
     .to-top {
       position: fixed;
       right: 20px;
@@ -520,7 +552,63 @@
       color: var(--accent);
     }
 
+    /* Подвал */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 34px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .rental-grid { grid-template-columns: repeat(2, 1fr); }
+      .game-modal-inner { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 640px) {
+      .header-inner { min-height: 72px; }
+      .brand-logo { height: 52px; }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        background: rgba(18, 22, 38, 0.98);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav.open { display: flex; }
+
+      .nav a {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 1rem;
+      }
+
+      .nav a:last-child { border-bottom: 0; }
+
+      .header-inner .nav-toggle { display: flex; }
+      .header-inner > .btn { display: none; }
+
+      .rental-grid { grid-template-columns: 1fr; }
+      .rental-filters > * { flex: 1 1 100%; }
+      .rental-filters select { width: 100%; }
+      section { padding: 40px 0; }
+
       .to-top {
         right: 14px;
         bottom: 14px;
@@ -528,43 +616,11 @@
         height: 44px;
       }
     }
-        /* Хлебные крошки */
-    .breadcrumbs {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 22px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
 
-    .breadcrumbs a {
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
-
-    .breadcrumbs a:hover {
-      color: var(--accent);
-    }
-
-    .breadcrumbs span[aria-current="page"] {
-      color: var(--text);
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
-  <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115143563', 'ym');
-
-    ym(115143563, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115143563" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 
@@ -587,6 +643,12 @@
       </nav>
 
       <a href="index.html#pricing" class="btn">Забронировать</a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
 
@@ -594,11 +656,12 @@
 
     <section id="rental">
       <div class="container">
-                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
           <a href="index.html">Главная</a>
           <span aria-hidden="true">→</span>
           <span aria-current="page">Аренда игр</span>
         </nav>
+
         <div class="section-head">
           <div class="section-kicker">Аренда игр</div>
           <h2 class="section-title">Каталог игр клуба</h2>
@@ -624,12 +687,14 @@
             <option value="60">30–60 минут</option>
             <option value="60+">Больше часа</option>
           </select>
+
           <select id="filterSize" aria-label="Размер игры">
             <option value="any">Любой размер</option>
             <option value="small">Маленькая</option>
             <option value="medium">Средняя</option>
             <option value="large">Большая</option>
           </select>
+
           <select id="filterMode" aria-label="Тип игры">
             <option value="all">Все игры</option>
             <option value="rent">Можно арендовать</option>
@@ -692,7 +757,9 @@
       </div>
     </div>
   </div>
+
   <button type="button" class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
   <footer class="footer">
     <div class="container footer-inner">
       <span>© <span id="year"></span> ПатиГеймс · Аренда настольных игр</span>
@@ -714,8 +781,8 @@
     const rentalSearch = document.getElementById("rentalSearch");
     const filterPlayers = document.getElementById("filterPlayers");
     const filterTime = document.getElementById("filterTime");
-    const filterMode = document.getElementById("filterMode");
     const filterSize = document.getElementById("filterSize");
+    const filterMode = document.getElementById("filterMode");
     const filterAvailable = document.getElementById("filterAvailable");
     const resetFilters = document.getElementById("resetFilters");
 
@@ -812,10 +879,8 @@
         const rentable = isRentable(game);
         if (rentalState.mode === "rent" && !rentable) return false;
         if (rentalState.mode === "club" && rentable) return false;
+        if (rentalState.size !== "any" && String(game.size || "").toLowerCase() !== rentalState.size) return false;
         if (rentalState.onlyAvailable && !isAvailable(game)) return false;
-                if (rentalState.size !== "any" && String(game.size || "").toLowerCase() !== rentalState.size) return false;
-        if (rentalState.onlyAvailable && !isAvailable(game)) return false;
-        return true;
         return true;
       });
 
@@ -970,16 +1035,17 @@
       renderRental();
     });
 
-    filterMode.addEventListener("change", (e) => {
-      rentalState.mode = e.target.value;
-      renderRental();
-    });
-        if (filterSize) {
+    if (filterSize) {
       filterSize.addEventListener("change", (e) => {
         rentalState.size = e.target.value;
         renderRental();
       });
     }
+
+    filterMode.addEventListener("change", (e) => {
+      rentalState.mode = e.target.value;
+      renderRental();
+    });
 
     filterAvailable.addEventListener("change", (e) => {
       rentalState.onlyAvailable = e.target.checked;
@@ -991,14 +1057,14 @@
       rentalState.players = "any";
       rentalState.time = "any";
       rentalState.mode = "all";
-            rentalState.size = "any";
-      if (filterSize) filterSize.value = "any";
+      rentalState.size = "any";
       rentalState.onlyAvailable = false;
 
       rentalSearch.value = "";
       filterPlayers.value = "any";
       filterTime.value = "any";
       filterMode.value = "all";
+      if (filterSize) filterSize.value = "any";
       filterAvailable.checked = false;
 
       renderRental();
@@ -1070,21 +1136,44 @@
     }
 
     loadGamesFromCsv();
-        // Кнопка «Наверх»
-    const toTop = document.getElementById("toTop");
 
-    if (toTop) {
-      const toggleToTop = () => {
-        if (window.scrollY > 400) {
-          toTop.classList.add("visible");
-        } else {
-          toTop.classList.remove("visible");
-        }
+    // Мобильное меню
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.querySelector(".nav");
+
+    if (navToggle && mainNav) {
+      const closeNav = () => {
+        mainNav.classList.remove("open");
+        navToggle.classList.remove("active");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Открыть меню");
       };
 
+      navToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+        navToggle.classList.toggle("active", isOpen);
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+        navToggle.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+      });
+
+      mainNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeNav);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeNav();
+      });
+    }
+
+    // Кнопка «Наверх»
+    const toTop = document.getElementById("toTop");
+    if (toTop) {
+      const toggleToTop = () => {
+        if (window.scrollY > 400) toTop.classList.add("visible");
+        else toTop.classList.remove("visible");
+      };
       window.addEventListener("scroll", toggleToTop, { passive: true });
       toggleToTop();
-
       toTop.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
