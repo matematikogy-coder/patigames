@@ -528,6 +528,29 @@
         height: 44px;
       }
     }
+        /* Хлебные крошки */
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .breadcrumbs a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--accent);
+    }
+
+    .breadcrumbs span[aria-current="page"] {
+      color: var(--text);
+    }
   </style>
   <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -571,6 +594,11 @@
 
     <section id="rental">
       <div class="container">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span aria-hidden="true">→</span>
+          <span aria-current="page">Аренда игр</span>
+        </nav>
         <div class="section-head">
           <div class="section-kicker">Аренда игр</div>
           <h2 class="section-title">Каталог игр клуба</h2>
