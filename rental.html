@@ -540,7 +540,12 @@
             <option value="60">30–60 минут</option>
             <option value="60+">Больше часа</option>
           </select>
-
+          <select id="filterSize" aria-label="Размер игры">
+            <option value="any">Любой размер</option>
+            <option value="small">Маленькая</option>
+            <option value="medium">Средняя</option>
+            <option value="large">Большая</option>
+          </select>
           <select id="filterMode" aria-label="Тип игры">
             <option value="all">Все игры</option>
             <option value="rent">Можно арендовать</option>
@@ -617,7 +622,7 @@
 
     const SHEET_CSV_URL = "games.csv";
 
-    const rentalState = { search: "", players: "any", time: "any", mode: "all", onlyAvailable: false };
+    const rentalState = { search: "", players: "any", time: "any", mode: "all", size: "any", onlyAvailable: false };
 
     const rentalGrid = document.getElementById("rentalGrid");
     const rentalEmpty = document.getElementById("rentalEmpty");
@@ -626,6 +631,7 @@
     const filterPlayers = document.getElementById("filterPlayers");
     const filterTime = document.getElementById("filterTime");
     const filterMode = document.getElementById("filterMode");
+    const filterSize = document.getElementById("filterSize");
     const filterAvailable = document.getElementById("filterAvailable");
     const resetFilters = document.getElementById("resetFilters");
 
@@ -723,6 +729,9 @@
         if (rentalState.mode === "rent" && !rentable) return false;
         if (rentalState.mode === "club" && rentable) return false;
         if (rentalState.onlyAvailable && !isAvailable(game)) return false;
+                if (rentalState.size !== "any" && String(game.size || "").toLowerCase() !== rentalState.size) return false;
+        if (rentalState.onlyAvailable && !isAvailable(game)) return false;
+        return true;
         return true;
       });
 
@@ -881,6 +890,12 @@
       rentalState.mode = e.target.value;
       renderRental();
     });
+        if (filterSize) {
+      filterSize.addEventListener("change", (e) => {
+        rentalState.size = e.target.value;
+        renderRental();
+      });
+    }
 
     filterAvailable.addEventListener("change", (e) => {
       rentalState.onlyAvailable = e.target.checked;
@@ -892,6 +907,8 @@
       rentalState.players = "any";
       rentalState.time = "any";
       rentalState.mode = "all";
+            rentalState.size = "any";
+      if (filterSize) filterSize.value = "any";
       rentalState.onlyAvailable = false;
 
       rentalSearch.value = "";
