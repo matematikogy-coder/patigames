@@ -1,0 +1,10 @@
+version: 1
+workspace:
+  root: "."
+  allowWrite: true
+
+datasets:
+  - id: "games"
+    title: "Каталог игр"
+    csvPath: "games.csv"
+    schemaPath: "schemas/games.schema.yaml"

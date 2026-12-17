@@ -1,0 +1,94 @@
+schemaVersion: 1
+id: games
+title: Каталог игр
+
+csv:
+  delimiter: ","
+  header: true
+  primaryKey: "id"
+
+normalize:
+  quotePolicy: "minimal"
+  newline: "lf"
+
+columns:
+  - key: id
+    label: ID
+    type: string
+    required: true
+    unique: true
+    ui: { widget: text, readonlyOnEdit: true }
+
+  - key: title
+    label: Название
+    type: string
+    required: true
+    ui: { widget: text }
+
+  - key: image
+    label: Обложка
+    type: string
+    ui: { widget: text }
+
+  - key: description
+    label: Описание
+    type: string
+    ui: { widget: textarea }
+
+  - key: size
+    label: Размер
+    type: string
+    ui: { widget: text }
+
+  - key: rentable
+    label: Можно арендовать
+    type: boolean
+    ui: { widget: checkbox }
+
+  - key: rentPrice
+    label: Цена аренды (₽)
+    type: integer
+    ui: { widget: number }
+
+  - key: deposit
+    label: Залог (₽)
+    type: integer
+    ui: { widget: number }
+
+  - key: minPlayers
+    label: Мин. игроков
+    type: integer
+    ui: { widget: number }
+
+  - key: maxPlayers
+    label: Макс. игроков
+    type: integer
+    ui: { widget: number }
+
+  - key: playTimeMin
+    label: Время (мин)
+    type: integer
+    ui: { widget: number }
+
+  - key: playTimeLabel
+    label: Время (текст)
+    type: string
+    ui: { widget: text }
+
+  - key: age
+    label: Возраст
+    type: string
+    ui: { widget: text }
+
+  - key: available
+    label: Доступна
+    type: boolean
+    ui: { widget: checkbox }
+
+ui:
+  list:
+    columns:
+      - { key: id, width: 160 }
+      - { key: title, width: 280 }
+      - { key: rentPrice, width: 120, align: right }
+      - { key: available, width: 100 }
