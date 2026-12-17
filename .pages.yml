@@ -1,0 +1,55 @@
+# Настройка медиа-библиотеки для обложек
+media:
+  input: games      # Папка, куда будут загружаться картинки
+  output: /games    # Путь, который будет прописываться в CSV
+
+# Настройка контента
+content:
+  - name: games
+    label: "Каталог игр"
+    type: collection
+    path: games.csv
+    fields:
+      - name: title
+        label: "Название"
+        type: string
+      - name: image
+        label: "Обложка"
+        type: image
+      - name: description
+        label: "Описание"
+        type: text
+      - name: size
+        label: "Размер"
+        type: select
+        options:
+          - small
+          - medium
+          - large
+      - name: rentable
+        label: "Можно арендовать"
+        type: boolean
+      - name: rentPrice
+        label: "Цена аренды (₽)"
+        type: number
+      - name: deposit
+        label: "Залог (₽)"
+        type: number
+      - name: minPlayers
+        label: "Мин. игроков"
+        type: number
+      - name: maxPlayers
+        label: "Макс. игроков"
+        type: number
+      - name: playTimeMin
+        label: "Время (мин)"
+        type: number
+      - name: playTimeLabel
+        label: "Время (текст)"
+        type: string
+      - name: age
+        label: "Возраст"
+        type: string
+      - name: available
+        label: "Доступна"
+        type: boolean
