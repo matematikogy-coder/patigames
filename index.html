@@ -824,6 +824,68 @@
       .share-actions { width: 100%; }
       .share-btn { flex: 1 1 auto; }
     }
+        /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 860px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .faq-item summary {
+      position: relative;
+      cursor: pointer;
+      list-style: none;
+      padding: 18px 54px 18px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.4;
+      transition: color 0.2s ease;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary:hover { color: var(--accent); }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after { content: "−"; }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-answer p { margin: 0 0 10px; }
+    .faq-answer p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 640px) {
+      .faq-item summary { padding: 16px 46px 16px 16px; font-size: 0.96rem; }
+      .faq-answer { padding: 0 16px 16px; }
+    }
   </style>
 </head>
 <body>
@@ -843,6 +905,7 @@
         <a href="#schedule">Расписание</a>
         <a href="#pricing">Цены</a>
         <a href="#gallery">Галерея</a>
+        <a href="#faq">Вопросы</a>
         <a href="rental.html">Аренда</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -1106,6 +1169,73 @@
             <span class="gallery-fallback">Фото 6<br><small>photos/6.jpg</small></span>
             <span class="gallery-caption">Игромастер</span>
           </button>
+        </div>
+      </div>
+    </section>
+        <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Вопросы и ответы</div>
+          <h2 class="section-title">Частые вопросы</h2>
+          <p class="muted" style="margin-top:8px;">
+            Коротко о том, как всё устроено в клубе. Если ответа нет — напишите нам в ВК или позвоните.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Можно ли прийти одному, без компании?</summary>
+            <div class="faq-answer">
+              <p>Да, конечно! Мы регулярно проводим сборные игры, на которые может прийти любой желающий — компания за столом всегда найдётся.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Можно ли приносить свои настольные игры?</summary>
+            <div class="faq-answer">
+              <p>Конечно! У нас большая коллекция, но игр на свете ещё больше. В клубе есть удобное пространство, чтобы играть и в свои игры.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Можно ли с едой и напитками? Что можно, что нельзя?</summary>
+            <div class="faq-answer">
+              <p>Можно приносить еду и напитки с собой, а также заказывать доставку. Но у нас есть правила:</p>
+              <p>— алкоголь запрещён;<br>
+                 — за игровыми столами не едим: если хотите перекусить, уберите игру, поешьте и уберите за собой — после этого можно раскладывать игру снова.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>С какого возраста можно приходить? Есть ли детские игры?</summary>
+            <div class="faq-answer">
+              <p>Приходить можно в любом возрасте. Маленькие дети — только в сопровождении родителей. В нашей коллекции немало детских игр, в которые вы сможете поиграть.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Нужно ли бронировать заранее или можно просто прийти?</summary>
+            <div class="faq-answer">
+              <p>Прийти можно и без брони, но есть риск, что места не хватит: клуб небольшой, всего 12 посадочных мест. Поэтому лучше заранее предупредить нас и забронировать место.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Можно ли взять игру в аренду без залога?</summary>
+            <div class="faq-answer">
+              <p>Нет, к сожалению, взять игру в аренду без залога нельзя.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Есть ли скидки, абонементы, дни рождения?</summary>
+            <div class="faq-answer">
+              <p>Периодически мы проводим разные скидки — пишем о них в группе ВКонтакте.</p>
+              <p>— Акция «День рождения»: именинник посещает клуб бесплатно (действует в течение недели с дня рождения, один раз в год).<br>
+                 — Для детей из многодетных семей — скидка 50 ₽ на посещение при предъявлении документа, подтверждающего статус.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
