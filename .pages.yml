@@ -1,15 +1,17 @@
-# Настройка медиа-библиотеки для обложек
 media:
-  input: games      # Папка, куда будут загружаться картинки
-  output: /games    # Путь, который будет прописываться в CSV
+  input: games
+  output: /games
 
-# Настройка контента
 content:
   - name: games
     label: "Каталог игр"
     type: collection
     path: games.csv
+    format: datagrid
     fields:
+      - name: id
+        label: "ID"
+        type: string
       - name: title
         label: "Название"
         type: string
