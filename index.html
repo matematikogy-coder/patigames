@@ -1506,12 +1506,8 @@
         toggle.setAttribute("title", isLight ? "Тёмная тема" : "Светлая тема");
       }
 
-      const saved = localStorage.getItem(KEY);
-      const initial = saved === "light" || saved === "dark"
-        ? saved
-        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-
-      apply(initial);
+            const saved = localStorage.getItem(KEY);
+      const initial = (saved === "light" || saved === "dark") ? saved : "dark";
 
       toggle.addEventListener("click", () => {
         const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
