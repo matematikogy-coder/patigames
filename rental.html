@@ -20,7 +20,16 @@
   </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115143563" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
-
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pg-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #121626;
@@ -69,7 +78,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(18, 22, 38, 0.82);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -603,7 +612,7 @@
         align-items: stretch;
         gap: 0;
         padding: 8px 20px 16px;
-        background: rgba(18, 22, 38, 0.98);
+        background: var(--header-bg-solid);
         border-bottom: 1px solid var(--border);
         box-shadow: var(--shadow);
       }
@@ -636,6 +645,77 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+    }
+        /* ===== Темы ===== */
+    :root {
+      --header-bg: rgba(18, 22, 38, 0.82);
+      --header-bg-solid: rgba(18, 22, 38, 0.98);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f7fc;
+      --bg-soft: #eef1f8;
+      --card: #ffffff;
+      --text: #1a1f2e;
+      --muted: #5a6478;
+      --accent: #d97706;
+      --accent-2: #7c3aed;
+      --border: #dde2ee;
+      --shadow: 0 12px 32px rgba(20, 30, 60, 0.12);
+      --header-bg: rgba(255, 255, 255, 0.85);
+      --header-bg-solid: rgba(255, 255, 255, 0.98);
+    }
+
+    html[data-theme="light"] body {
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(124, 58, 237, 0.10), transparent 60%),
+        radial-gradient(700px 400px at 0% 10%, rgba(217, 119, 6, 0.08), transparent 60%),
+        var(--bg);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 auto;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 1100px) {
+      .nav { gap: 12px; }
+      .nav a { font-size: 0.88rem; }
+    }
+
+    @media (max-width: 900px) {
+      .header-inner > .btn { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .theme-toggle { width: 40px; height: 40px; font-size: 1.05rem; }
+    }
+        html[data-theme="light"] .game-modal-meta span,
+    html[data-theme="light"] .game-modal-prices > div {
+      background: rgba(20, 30, 60, 0.04);
+    }
+
+    html[data-theme="light"] .game-modal-close {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text);
     }
   </style>
 </head>
@@ -678,6 +758,7 @@
           <span aria-hidden="true">→</span>
           <span aria-current="page">Аренда игр</span>
         </nav>
+              <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Сменить тему">☀️</button>
 
         <div class="section-head">
           <div class="section-kicker">Аренда игр</div>
@@ -1270,6 +1351,35 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
+        // Переключатель темы
+    (function () {
+      const KEY = "pg-theme";
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      if (!toggle) return;
+
+      function apply(theme) {
+        root.setAttribute("data-theme", theme);
+        const isLight = theme === "light";
+        toggle.textContent = isLight ? "🌙" : "☀️";
+        toggle.setAttribute("aria-label", isLight ? "Включить тёмную тему" : "Включить светлую тему");
+        toggle.setAttribute("title", isLight ? "Тёмная тема" : "Светлая тема");
+      }
+
+      const saved = localStorage.getItem(KEY);
+      const initial = saved === "light" || saved === "dark"
+        ? saved
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+
+      apply(initial);
+
+      toggle.addEventListener("click", () => {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        const next = current === "light" ? "dark" : "light";
+        localStorage.setItem(KEY, next);
+        apply(next);
+      });
+    })();
   </script>
 </body>
 </html>
