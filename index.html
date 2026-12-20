@@ -964,6 +964,23 @@
     html[data-theme="light"] .eyebrow {
       background: rgba(20, 30, 60, 0.04);
     }
+        /* Поделиться в подвале */
+    .footer-share {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .footer-share .share-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      flex: 0 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -979,7 +996,6 @@
 
       <nav class="nav" aria-label="Навигация">
         <a href="#about">О клубе</a>
-        <a href="#games">Игры</a>
         <a href="#schedule">Расписание</a>
         <a href="#pricing">Цены</a>
         <a href="#gallery">Галерея</a>
@@ -1017,9 +1033,8 @@
             с друзьями или семьёй — подберём игру и объясним правила.
           </p>
 
-          <div class="hero-actions">
+                    <div class="hero-actions">
             <a href="#pricing" class="btn">Запланировать визит</a>
-            <a href="#games" class="btn btn-ghost">Во что поиграть</a>
             <a href="rental.html" class="btn btn-ghost">Аренда игр</a>
           </div>
         </div>
@@ -1086,35 +1101,6 @@
       </div>
     </section>
 
-    <!-- ИГРЫ -->
-    <section id="games">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Игры</div>
-          <h2 class="section-title">Во что можно поиграть</h2>
-        </div>
-
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon">🎲</div>
-            <h3>Более 300 игр</h3>
-            <p>Большая коллекция на любой вкус: пати-игры, мафия, стратегии, еврогеймы, детские и семейные.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">🧙‍♂️</div>
-            <h3>Игромастер</h3>
-            <p>Подберёт игру под настроение и компанию, объяснит правила и поможет освоиться новичкам.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">🤝</div>
-            <h3>Компании и праздники</h3>
-            <p>Приходите с друзьями, семьёй или одни — за столом познакомитесь с новыми людьми.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
     <!-- РАСПИСАНИЕ -->
     <section id="schedule">
@@ -1318,23 +1304,6 @@
         </div>
       </div>
     </section>
-    <!-- ПОДЕЛИТЬСЯ -->
-    <section id="share">
-      <div class="container">
-        <div class="share-panel">
-          <div>
-            <strong>Поделиться с друзьями</strong>
-            <p class="muted">Киньте ссылку в ВК, Telegram или WhatsApp — пусть друзья тоже придут поиграть.</p>
-          </div>
-
-          <div class="share-actions">
-            <a href="#" class="share-btn share-vk" data-share="vk" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
-            <a href="#" class="share-btn share-tg" data-share="tg" target="_blank" rel="noopener noreferrer">Telegram</a>
-            <a href="#" class="share-btn share-wa" data-share="wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- КОНТАКТЫ -->
     <section id="contacts">
@@ -1408,9 +1377,18 @@
 
   <!-- ПОДВАЛ -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> ПатиГеймс · Клуб настольных игр, Оренбург</span>
-      <span>Суббота и воскресенье · 12:00–22:00</span>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© <span id="year"></span> ПатиГеймс · Клуб настольных игр, Оренбург</span>
+        <span>Суббота и воскресенье · 12:00–22:00</span>
+      </div>
+
+      <div class="footer-share">
+        <span class="muted">Поделиться:</span>
+        <a href="#" class="share-btn share-vk" data-share="vk" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+        <a href="#" class="share-btn share-tg" data-share="tg" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#" class="share-btn share-wa" data-share="wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
     </div>
   </footer>
 

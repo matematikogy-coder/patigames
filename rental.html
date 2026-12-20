@@ -717,6 +717,23 @@
       background: rgba(255, 255, 255, 0.95);
       color: var(--text);
     }
+        /* Поделиться в подвале */
+    .footer-share {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .footer-share .share-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      flex: 0 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -731,7 +748,6 @@
 
       <nav class="nav" aria-label="Навигация">
         <a href="index.html#about">О клубе</a>
-        <a href="index.html#games">Игры</a>
         <a href="index.html#schedule">Расписание</a>
         <a href="index.html#pricing">Цены</a>
         <a href="index.html#gallery">Галерея</a>
@@ -869,9 +885,18 @@
   <button type="button" class="to-top" id="toTop" aria-label="Наверх">↑</button>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> ПатиГеймс · Аренда настольных игр</span>
-      <span><a href="index.html">← На главную</a></span>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© <span id="year"></span> ПатиГеймс · Аренда настольных игр</span>
+        <span><a href="index.html">← На главную</a></span>
+      </div>
+
+      <div class="footer-share">
+        <span class="muted">Поделиться:</span>
+        <a href="#" class="share-btn share-vk" data-share="vk" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+        <a href="#" class="share-btn share-tg" data-share="tg" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#" class="share-btn share-wa" data-share="wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
     </div>
   </footer>
 
