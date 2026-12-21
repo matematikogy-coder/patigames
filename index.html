@@ -981,6 +981,26 @@
       font-size: 0.82rem;
       flex: 0 0 auto;
     }
+        /* Плавное появление секций */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1515,6 +1535,37 @@
         localStorage.setItem(KEY, next);
         apply(next);
       });
+    })();
+        // Плавное появление секций при прокрутке
+    (function () {
+      const prefersReduced = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReduced) return;
+
+      const sections = document.querySelectorAll("main > section:not(.hero)");
+      if (!sections.length) return;
+
+      sections.forEach((s) => s.classList.add("reveal"));
+
+      if (!("IntersectionObserver" in window)) {
+        sections.forEach((s) => s.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: "0px 0px -8% 0px"
+      });
+
+      sections.forEach((s) => observer.observe(s));
     })();
   </script>
 </body>
