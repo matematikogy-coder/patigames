@@ -734,6 +734,39 @@
       font-size: 0.82rem;
       flex: 0 0 auto;
     }
+        /* Избранное */
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(18, 22, 38, 0.55);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .fav-btn:hover { transform: scale(1.08); border-color: #fff; }
+
+    .fav-btn.is-fav {
+      color: #ff5a6e;
+      border-color: rgba(255, 90, 110, 0.7);
+      background: rgba(255, 90, 110, 0.18);
+    }
+
+    .fav-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    #gameModalFav.is-fav { color: #ff5a6e; border-color: rgba(255, 90, 110, 0.55); }
   </style>
 </head>
 <body>
@@ -826,6 +859,10 @@
           </select>
 
           <label class="filter-check">
+            <input type="checkbox" id="filterFav">
+            Только избранное
+          </label>
+          <label class="filter-check">
             <input type="checkbox" id="filterAvailable">
             Только доступные
           </label>
@@ -877,6 +914,7 @@
           <a href="tel:+79228067257" class="btn btn-ghost">Позвонить</a>
           <a href="#" id="gameModalBook" class="btn" target="_blank" rel="noopener noreferrer">Забронировать</a>
           <a href="https://vk.ru/club239419023" target="_blank" rel="noopener noreferrer" class="btn">Написать в ВК</a>
+          <button type="button" class="btn btn-ghost" id="gameModalFav" data-fav="" aria-label="В избранное">♡ В избранное</button>
         </div>
       </div>
     </div>
@@ -913,6 +951,7 @@
       mode: "all",
       size: "any",
       sort: "default",
+      onlyFav: false,
       onlyAvailable: false
     };
 
@@ -927,6 +966,7 @@
     const filterSort = document.getElementById("filterSort");
     const filterAvailable = document.getElementById("filterAvailable");
     const resetFilters = document.getElementById("resetFilters");
+    const filterFav = document.getElementById("filterFav");
 
     const gameModal = document.getElementById("gameModal");
     const gameModalClose = document.getElementById("gameModalClose");
@@ -997,6 +1037,54 @@
       if (rentalState.time === "60+") return t > 60;
       return true;
     }
+        // ===== Избранное =====
+    const FAV_KEY = "pg-favorites";
+    let favorites = new Set();
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(FAV_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) favorites = new Set(arr.map(String));
+        }
+      } catch (e) {}
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+      } catch (e) {}
+    }
+
+    function syncFavButton(btn, id) {
+      if (!btn) return;
+      const active = favorites.has(String(id));
+      btn.classList.toggle("is-fav", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      if (btn.id === "gameModalFav") {
+        btn.textContent = active ? "♥ В избранном" : "♡ В избранное";
+      } else {
+        btn.textContent = active ? "♥" : "♡";
+      }
+      btn.setAttribute("aria-label", active ? "Убрать из избранного" : "Добавить в избранное");
+      btn.setAttribute("title", active ? "Убрать из избранного" : "В избранное");
+    }
+
+    function toggleFav(id) {
+      const sid = String(id);
+      if (favorites.has(sid)) favorites.delete(sid);
+      else favorites.add(sid);
+      saveFavorites();
+      document.querySelectorAll(".fav-btn").forEach((btn) => {
+        if (btn.dataset.fav === sid) syncFavButton(btn, sid);
+      });
+      const modalFav = document.getElementById("gameModalFav");
+      if (modalFav && modalFav.dataset.fav === sid) syncFavButton(modalFav, sid);
+      if (rentalState.onlyFav) renderRental();
+    }
+
+    loadFavorites();
 
     function sortGames(list, sortKey) {
       if (sortKey === "default") return list;
@@ -1064,6 +1152,7 @@
         if (rentalState.mode === "rent" && !rentable) return false;
         if (rentalState.mode === "club" && rentable) return false;
         if (rentalState.size !== "any" && String(game.size || "").toLowerCase() !== rentalState.size) return false;
+        if (rentalState.onlyFav && !favorites.has(String(game.id))) return false;
         if (rentalState.onlyAvailable && !isAvailable(game)) return false;
         return true;
       });
@@ -1071,7 +1160,12 @@
       const sortedList = sortGames(list, rentalState.sort);
 
       rentalCount.textContent = `Показано ${sortedList.length} из ${games.length} игр`;
-      rentalEmpty.hidden = sortedList.length !== 0;
+    rentalEmpty.hidden = sortedList.length !== 0;
+      if (!rentalEmpty.hidden) {
+        rentalEmpty.textContent = (rentalState.onlyFav && favorites.size === 0)
+          ? "Пока нет избранных игр. Нажмите ♡ на карточке, чтобы добавить."
+          : "Ничего не нашлось. Попробуйте изменить фильтры.";
+      }
 
       rentalGrid.innerHTML = sortedList.map((game) => {
         const status = gameStatus(game);
@@ -1097,6 +1191,7 @@
               <img src="${escHtml(game.image || "")}" alt="${escHtml(game.title || "")}" loading="lazy">
               <span class="rental-fallback" data-size="${escHtml(game.size || "")}" aria-hidden="true">${escHtml(game.title || "")}</span>
               ${badge}
+              <button type="button" class="fav-btn${favorites.has(String(game.id)) ? " is-fav" : ""}" data-fav="${escHtml(game.id)}" aria-label="${favorites.has(String(game.id)) ? "Убрать из избранного" : "Добавить в избранное"}" aria-pressed="${favorites.has(String(game.id)) ? "true" : "false"}" title="${favorites.has(String(game.id)) ? "Убрать из избранного" : "В избранное"}">${favorites.has(String(game.id)) ? "♥" : "♡"}</button>
             </div>
             <div class="rental-card-body">
               <h3>${escHtml(game.title)}</h3>
@@ -1116,14 +1211,27 @@
           if (img.complete && img.naturalWidth === 0) markNoImage();
         }
 
-        const open = () => openGameModal(card.dataset.id);
+                const open = () => openGameModal(card.dataset.id);
 
         card.addEventListener("click", open);
         card.addEventListener("keydown", (event) => {
+          if (event.target !== card) return;
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             open();
           }
+        });
+
+        card.querySelectorAll(".fav-btn").forEach((btn) => {
+          btn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            toggleFav(btn.dataset.fav);
+          });
+          btn.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.stopPropagation();
+            }
+          });
         });
       });
     }
@@ -1141,7 +1249,11 @@
 
       gameModalFallback.textContent = game.title || "";
       gameModalFallback.dataset.size = game.size || "";
-
+      const modalFav = document.getElementById("gameModalFav");
+      if (modalFav) {
+        modalFav.dataset.fav = String(game.id || "");
+        syncFavButton(modalFav, game.id);
+      }
       const bookBtn = document.getElementById("gameModalBook");
       if (bookBtn) {
         if (rentable) {
@@ -1247,7 +1359,21 @@
       rentalState.onlyAvailable = e.target.checked;
       renderRental();
     });
+    if (filterFav) {
+      filterFav.addEventListener("change", (e) => {
+        rentalState.onlyFav = e.target.checked;
+        renderRental();
+      });
+    }
 
+    const modalFavBtn = document.getElementById("gameModalFav");
+    if (modalFavBtn) {
+      modalFavBtn.addEventListener("click", () => {
+        const id = modalFavBtn.dataset.fav;
+        if (!id) return;
+        toggleFav(id);
+      });
+    }
     resetFilters.addEventListener("click", () => {
       rentalState.search = "";
       rentalState.players = "any";
@@ -1255,6 +1381,9 @@
       rentalState.mode = "all";
       rentalState.size = "any";
       rentalState.sort = "default";
+      rentalState.sort = "default";
+      rentalState.onlyFav = false;
+      rentalState.onlyAvailable = false;
       rentalState.onlyAvailable = false;
 
       rentalSearch.value = "";
@@ -1263,6 +1392,7 @@
       filterMode.value = "all";
       if (filterSize) filterSize.value = "any";
       if (filterSort) filterSort.value = "default";
+      if (filterFav) filterFav.checked = false;
       filterAvailable.checked = false;
 
       renderRental();
