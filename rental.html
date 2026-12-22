@@ -841,6 +841,21 @@
             <option value="medium">Средняя</option>
             <option value="large">Большая</option>
           </select>
+          <select id="filterGenre" aria-label="Жанр">
+            <option value="any">Любой жанр</option>
+            <option value="party">Вечериночные</option>
+            <option value="strategy">Стратегии</option>
+            <option value="detective">Детективы</option>
+            <option value="family">Семейные</option>
+            <option value="card">Карточные</option>
+            <option value="horror">Хоррор</option>
+            <option value="coop">Кооперативные</option>
+            <option value="abstract">Абстрактные</option>
+            <option value="children">Детские</option>
+            <option value="rpg">Ролевые / данжен-кроулеры</option>
+            <option value="wargame">Военные / исторические</option>
+            <option value="quiz">Викторины</option>
+          </select>
 
           <select id="filterMode" aria-label="Тип игры">
             <option value="all">Все игры</option>
@@ -951,6 +966,7 @@
       mode: "all",
       size: "any",
       sort: "default",
+      genre: "any",
       onlyFav: false,
       onlyAvailable: false
     };
@@ -963,6 +979,7 @@
     const filterTime = document.getElementById("filterTime");
     const filterSize = document.getElementById("filterSize");
     const filterMode = document.getElementById("filterMode");
+    const filterGenre = document.getElementById("filterGenre");
     const filterSort = document.getElementById("filterSort");
     const filterAvailable = document.getElementById("filterAvailable");
     const resetFilters = document.getElementById("resetFilters");
@@ -1152,6 +1169,11 @@
         if (rentalState.mode === "rent" && !rentable) return false;
         if (rentalState.mode === "club" && rentable) return false;
         if (rentalState.size !== "any" && String(game.size || "").toLowerCase() !== rentalState.size) return false;
+        if (rentalState.genre !== "any") {
+          const genres = String(game.genre || "").toLowerCase().split(",").map((g) => g.trim());
+          if (!genres.includes(rentalState.genre)) return false;
+        }
+
         if (rentalState.onlyFav && !favorites.has(String(game.id))) return false;
         if (rentalState.onlyAvailable && !isAvailable(game)) return false;
         return true;
@@ -1342,6 +1364,12 @@
         renderRental();
       });
     }
+    if (filterGenre) {
+      filterGenre.addEventListener("change", (e) => {
+        rentalState.genre = e.target.value;
+        renderRental();
+      });
+    }
 
     filterMode.addEventListener("change", (e) => {
       rentalState.mode = e.target.value;
@@ -1380,6 +1408,7 @@
       rentalState.time = "any";
       rentalState.mode = "all";
       rentalState.size = "any";
+      rentalState.genre = "any";
       rentalState.sort = "default";
       rentalState.sort = "default";
       rentalState.onlyFav = false;
@@ -1391,6 +1420,7 @@
       filterTime.value = "any";
       filterMode.value = "all";
       if (filterSize) filterSize.value = "any";
+      if (filterGenre) filterGenre.value = "any";
       if (filterSort) filterSort.value = "default";
       if (filterFav) filterFav.checked = false;
       filterAvailable.checked = false;
@@ -1450,6 +1480,8 @@
           playTimeMin: Number(row.playTimeMin) || 0,
           playTimeLabel: String(row.playTimeLabel || "").trim(),
           age: String(row.age || "").trim(),
+          genre: String(row.genre || "").trim(),
+        
         }));
 
         window.GAMES = games;
