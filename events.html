@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="События и анонсы клуба настольных игр ПатиГеймс, Оренбург.">
+  <title>События — ПатиГеймс</title>
+  <link rel="icon" href="logo.jpg">
+
+  <style>
+    :root {
+      --bg: #121626;
+      --bg-soft: #171c2f;
+      --card: #1c2237;
+      --text: #eef1f7;
+      --muted: #9aa5be;
+      --accent: #f59e0b;
+      --accent-2: #8b5cf6;
+      --border: #2c3552;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --max-width: 1080px;
+      --header-bg: rgba(18, 22, 38, 0.82);
+      --header-bg-solid: rgba(18, 22, 38, 0.98);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f7fc;
+      --bg-soft: #eef1f8;
+      --card: #ffffff;
+      --text: #1a1f2e;
+      --muted: #5a6478;
+      --accent: #d97706;
+      --accent-2: #7c3aed;
+      --border: #dde2ee;
+      --shadow: 0 12px 32px rgba(20, 30, 60, 0.12);
+      --header-bg: rgba(255, 255, 255, 0.85);
+      --header-bg-solid: rgba(255, 255, 255, 0.98);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
+        radial-gradient(700px 400px at 0% 10%, rgba(245, 158, 11, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    html[data-theme="light"] body {
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(124, 58, 237, 0.10), transparent 60%),
+        radial-gradient(700px 400px at 0% 10%, rgba(217, 119, 6, 0.08), transparent 60%),
+        var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 84px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .brand-logo { height: 64px; width: auto; border-radius: 10px; }
+    .brand-fallback { color: var(--text); }
+    .brand-fallback span { color: var(--accent); }
+
+    .nav { display: flex; align-items: center; gap: 18px; }
+    .nav a { color: var(--muted); font-size: 0.93rem; transition: color 0.2s ease; }
+    .nav a:hover { color: var(--text); }
+    .nav a.active { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0d12;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.22);
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); box-shadow: none; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      cursor: pointer;
+    }
+    .nav-toggle span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.2s ease, opacity 0.2s ease; }
+    .nav-toggle.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+
+    section { padding: 56px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-kicker { color: var(--accent); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 800; margin-bottom: 8px; }
+    h2.section-title { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.01em; }
+    .muted { color: var(--muted); }
+
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 22px; font-size: 0.88rem; color: var(--muted); }
+    .breadcrumbs a { color: var(--muted); }
+    .breadcrumbs a:hover { color: var(--accent); }
+    .breadcrumbs span[aria-current="page"] { color: var(--text); }
+
+    .events-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+    .event-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .event-media { position: relative; background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(245, 158, 11, 0.10)); min-height: 160px; }
+    .event-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .event-fallback { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 12px; color: #fff; font-size: 0.85rem; font-weight: 800; background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+    .event-card.no-image .event-fallback { display: grid; }
+    .event-card.no-image img { display: none; }
+
+    .event-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .event-date { color: var(--accent); font-weight: 800; font-size: 0.9rem; }
+    .event-title { margin: 0; font-size: 1.1rem; }
+    .event-desc { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .event-meta { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    .events-empty { padding: 24px; border: 1px dashed var(--border); border-radius: var(--radius); text-align: center; }
+
+    .footer { border-top: 1px solid var(--border); padding: 26px 0 34px; color: var(--muted); font-size: 0.88rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+    @media (max-width: 900px) {
+      .events-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { min-height: 72px; }
+      .brand-logo { height: 52px; }
+      .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px; background: var(--header-bg-solid); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 1rem; }
+      .nav a:last-child { border-bottom: 0; }
+      .header-inner .nav-toggle { display: flex; }
+      .header-inner > .btn { display: none; }
+      .event-card { grid-template-columns: 1fr; }
+      .event-media { min-height: 180px; }
+      section { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="ПатиГеймс" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+        <span class="brand-fallback" style="display:none;">Пати<span>Геймс</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="index.html#about">О клубе</a>
+        <a href="index.html#schedule">Расписание</a>
+        <a href="events.html" class="active">События</a>
+        <a href="index.html#pricing">Цены</a>
+        <a href="index.html#gallery">Галерея</a>
+        <a href="rental.html">Аренда</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему">☀️</button>
+      <a href="index.html#pricing" class="btn">Забронировать</a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="events">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span aria-hidden="true">→</span>
+          <span aria-current="page">События</span>
+        </nav>
+
+        <div class="section-head">
+          <div class="section-kicker">События</div>
+          <h2 class="section-title">Ближайшие мероприятия</h2>
+          <p class="muted" style="margin-top:8px;">Регулярные игротеки и разовые турниры. Приходите — будет интересно.</p>
+        </div>
+
+        <div class="events-grid" id="eventsGrid"></div>
+        <p class="events-empty muted" id="eventsEmpty" hidden>Пока анонсов нет, заглядывайте позже.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> ПатиГеймс · События</span>
+      <span><a href="index.html">← На главную</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const EVENTS_CSV_URL = "ВСТАВЬ_ССЫЛКУ_НА_CSV_СОБЫТИЙ";
+
+    const WEEKDAYS = {
+      sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6
+    };
+    const WEEKDAY_NAMES = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+
+    const eventsGrid = document.getElementById("eventsGrid");
+    const eventsEmpty = document.getElementById("eventsEmpty");
+
+    function escHtml(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function parseDate(str) {
+      if (!str) return null;
+      const parts = String(str).trim().split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function startOfToday() {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function getNextWeekdayDate(weekdayNum) {
+      const today = startOfToday();
+      const diff = (weekdayNum - today.getDay() + 7) % 7;
+      const d = new Date(today);
+      d.setDate(today.getDate() + diff);
+      return d;
+    }
+
+    function formatDate(date) {
+      const day = date.getDate();
+      const month = date.toLocaleString("ru-RU", { month: "long" });
+      const wd = WEEKDAY_NAMES[date.getDay()];
+      return `${wd.charAt(0).toUpperCase() + wd.slice(1)}, ${day} ${month}`;
+    }
+
+    function resolveWeekday(value) {
+      if (value == null) return null;
+      const v = String(value).trim().toLowerCase();
+      if (v in WEEKDAYS) return WEEKDAYS[v];
+      const num = Number(v);
+      if (!isNaN(num) && num >= 0 && num <= 6) return num;
+      return null;
+    }
+
+    function getEventInfo(event) {
+      const status = String(event.status || "").trim().toLowerCase();
+      if (status === "hidden") return null;
+
+      const recurrence = String(event.recurrence || "").trim().toLowerCase();
+      const isWeekly = recurrence === "weekly";
+
+      if (isWeekly) {
+        const wd = resolveWeekday(event.weekday);
+        if (wd === null) return null;
+        return { date: getNextWeekdayDate(wd), isWeekly: true, weekday: wd };
+      }
+
+      const d = parseDate(event.date);
+      if (!d) return null;
+      if (d < startOfToday()) return null;
+      return { date: d, isWeekly: false, weekday: null };
+    }
+
+    function renderEvents(events) {
+      if (!eventsGrid) return;
+
+      const list = events
+        .map((e) => ({ event: e, info: getEventInfo(e) }))
+        .filter((x) => x.info)
+        .sort((a, b) => a.info.date - b.info.date);
+
+      if (!list.length) {
+        eventsGrid.innerHTML = "";
+        eventsEmpty.hidden = false;
+        return;
+      }
+
+      eventsEmpty.hidden = true;
+      eventsGrid.innerHTML = list.map(({ event, info }) => {
+        const dateText = info.isWeekly
+          ? `${formatDate(info.date)} · каждую ${WEEKDAY_NAMES[info.weekday]}`
+          : formatDate(info.date);
+
+        const metaParts = [];
+        if (event.time) metaParts.push(event.time);
+        if (event.price) metaParts.push(event.price);
+        if (event.place) metaParts.push(event.place);
+        const meta = metaParts.join(" · ");
+
+        return `
+          <article class="event-card">
+            <div class="event-media">
+              <img src="${escHtml(event.image || "")}" alt="${escHtml(event.title || "")}" loading="lazy">
+              <span class="event-fallback">${escHtml(event.title || "")}</span>
+            </div>
+            <div class="event-body">
+              <div class="event-date">${escHtml(dateText)}</div>
+              <h3 class="event-title">${escHtml(event.title || "")}</h3>
+              <p class="event-desc">${escHtml(event.description || "")}</p>
+              ${meta ? `<p class="event-meta">${escHtml(meta)}</p>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      eventsGrid.querySelectorAll(".event-card").forEach((card) => {
+        const img = card.querySelector("img");
+        if (!img) return;
+        const markNoImage = () => card.classList.add("no-image");
+        img.addEventListener("error", markNoImage);
+        if (img.complete && img.naturalWidth === 0) markNoImage();
+      });
+    }
+
+    async function loadEvents() {
+      try {
+        if (typeof Papa === "undefined") throw new Error("Papa Parse не загрузился");
+        const response = await fetch(EVENTS_CSV_URL + "&_t=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const csvText = await response.text();
+
+        const result = Papa.parse(csvText, {
+          header: true,
+          skipEmptyLines: true,
+          delimiter: "",
+          transformHeader: (h) => h.replace(/^\uFEFF/, "").trim(),
+        });
+
+        const events = result.data.map((row) => ({
+          id: String(row.id || "").trim(),
+          title: String(row.title || "").trim(),
+          date: String(row.date || "").trim(),
+          recurrence: String(row.recurrence || "").trim(),
+          weekday: String(row.weekday || "").trim(),
+          time: String(row.time || "").trim(),
+          description: String(row.description || "").trim(),
+          image: String(row.image || "").trim(),
+          price: String(row.price || "").trim(),
+          place: String(row.place || "").trim(),
+          status: String(row.status || "").trim(),
+        }));
+
+        renderEvents(events);
+      } catch (error) {
+        console.error("Не удалось загрузить события:", error);
+        eventsEmpty.hidden = false;
+        eventsEmpty.textContent = "Не удалось загрузить события. Проверьте ссылку на CSV и обновите страницу.";
+      }
+    }
+
+    loadEvents();
+
+    // Тема
+    (function () {
+      const KEY = "pg-theme";
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      if (!toggle) return;
+      function apply(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.textContent = theme === "light" ? "🌙" : "☀️";
+      }
+      const saved = localStorage.getItem(KEY);
+      const initial = (saved === "light" || saved === "dark") ? saved : "dark";
+      apply(initial);
+      toggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        localStorage.setItem(KEY, next);
+        apply(next);
+      });
+    })();
+
+    // Бургер
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.querySelector(".nav");
+    if (navToggle && mainNav) {
+      const closeNav = () => {
+        mainNav.classList.remove("open");
+        navToggle.classList.remove("active");
+        navToggle.setAttribute("aria-expanded", "false");
+      };
+      navToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+        navToggle.classList.toggle("active", isOpen);
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      mainNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeNav(); });
+    }
+  </script>
+</body>
+</html>
