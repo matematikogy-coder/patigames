@@ -164,7 +164,7 @@
       height: 675px;
       position: relative;
       overflow: hidden;
-      padding: 34px 34px 26px;
+      padding: 26px 32px 20px;
       display: flex;
       flex-direction: column;
       color: #eef1f7;
@@ -178,21 +178,10 @@
     .poster::after {
       content: "";
       position: absolute;
-      inset: 14px;
+      inset: 12px;
       border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 18px;
       pointer-events: none;
-    }
-
-    .poster-logo {
-      height: 58px;
-      width: auto;
-      border-radius: 10px;
-      position: relative;
-      z-index: 1;
-      margin-bottom: 18px;
-      align-self: flex-start;
-      object-fit: contain;
     }
 
     .poster-kicker {
@@ -209,7 +198,7 @@
       color: #c7d0e2;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .poster-kicker::before {
@@ -224,8 +213,8 @@
     .poster-title {
       position: relative;
       z-index: 1;
-      margin: 0 0 10px;
-      font-size: 38px;
+      margin: 0 0 8px;
+      font-size: 34px;
       line-height: 1.08;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -234,8 +223,8 @@
     .poster-date {
       position: relative;
       z-index: 1;
-      margin: 0 0 4px;
-      font-size: 26px;
+      margin: 0 0 2px;
+      font-size: 23px;
       font-weight: 800;
       color: #f59e0b;
       line-height: 1.15;
@@ -244,8 +233,8 @@
     .poster-time {
       position: relative;
       z-index: 1;
-      margin: 0 0 14px;
-      font-size: 20px;
+      margin: 0 0 10px;
+      font-size: 18px;
       font-weight: 700;
       color: #fbbf24;
     }
@@ -253,10 +242,22 @@
     .poster-desc {
       position: relative;
       z-index: 1;
-      margin: 0 0 12px;
-      font-size: 15px;
+      margin: 0 0 10px;
+      font-size: 14px;
       line-height: 1.4;
       color: #c7d0e2;
+    }
+
+    .poster-image {
+      display: none;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin: 0 0 10px;
+      position: relative;
+      z-index: 1;
     }
 
     .poster-note {
@@ -264,29 +265,41 @@
       z-index: 1;
       display: inline-block;
       align-self: flex-start;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .poster-footer {
       position: relative;
       z-index: 1;
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 12.5px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
       color: #9aa5be;
       line-height: 1.45;
     }
 
     .poster-footer strong {
       color: #eef1f7;
+    }
+
+    .poster-footer-logo {
+      height: 44px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+      flex: 0 0 auto;
     }
 
     @media (max-width: 1040px) {
@@ -317,7 +330,7 @@
   <div class="wrap">
     <h1>Генератор афиш</h1>
     <p class="lead">
-      Заполните поля — превью обновится сразу. Нажмите «Скачать PNG», чтобы получить картинку 1080×1350 для ВК и сторис.
+      Заполните поля — превью обновится сразу. Можно добавить картинку (обложку игры или фото зала). Нажмите «Скачать PNG», чтобы получить картинку 1080×1350 для ВК и сторис.
     </p>
 
     <div class="layout">
@@ -357,6 +370,11 @@
           <input type="file" id="fLogo" accept="image/*">
         </div>
 
+        <div class="field">
+          <label for="fImage">Картинка в афишу (необязательно)</label>
+          <input type="file" id="fImage" accept="image/*">
+        </div>
+
         <div class="btn-row">
           <button type="button" class="btn" id="downloadBtn">Скачать PNG</button>
           <button type="button" class="btn btn-ghost" id="resetBtn">Сбросить</button>
@@ -372,8 +390,6 @@
 
         <div class="poster-wrap">
           <div class="poster" id="poster">
-            <img src="logo.jpg" alt="ПатиГеймс" class="poster-logo" id="pvLogo">
-
             <div class="poster-kicker">ПатиГеймс · Оренбург</div>
 
             <h2 class="poster-title" id="pvTitle">Игротека выходного дня</h2>
@@ -383,11 +399,16 @@
 
             <p class="poster-desc" id="pvDesc">300+ настольных игр, игромастер, новинки и любимая классика. Приходите одни или компанией.</p>
 
+            <img src="" alt="" class="poster-image" id="pvImage">
+
             <div class="poster-note" id="pvNote">Вход 350 ₽ · полный день 500 ₽</div>
 
             <div class="poster-footer">
-              <strong id="pvPlace">ул. Чичерина, 28, 2 этаж</strong><br>
-              patigames.ru · +7 (922) 806-72-57
+              <div>
+                <strong id="pvPlace">ул. Чичерина, 28, 2 этаж</strong><br>
+                patigames.ru · +7 (922) 806-72-57
+              </div>
+              <img src="logo.jpg" alt="ПатиГеймс" class="poster-footer-logo" id="pvLogo">
             </div>
           </div>
         </div>
@@ -413,7 +434,8 @@
       desc: document.getElementById("pvDesc"),
       note: document.getElementById("pvNote"),
       place: document.getElementById("pvPlace"),
-      logo: document.getElementById("pvLogo")
+      logo: document.getElementById("pvLogo"),
+      image: document.getElementById("pvImage")
     };
 
     function sync() {
@@ -440,6 +462,21 @@
       reader.readAsDataURL(file);
     });
 
+    document.getElementById("fImage").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        pv.image.style.display = "none";
+        pv.image.src = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        pv.image.src = reader.result;
+        pv.image.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
     document.getElementById("resetBtn").addEventListener("click", () => {
       fields.title.value = "Игротека выходного дня";
       fields.date.value = "Суббота, 21 декабря";
@@ -448,7 +485,10 @@
       fields.note.value = "Вход 350 ₽ · полный день 500 ₽";
       fields.place.value = "ул. Чичерина, 28, 2 этаж";
       pv.logo.src = "logo.jpg";
+      pv.image.style.display = "none";
+      pv.image.src = "";
       document.getElementById("fLogo").value = "";
+      document.getElementById("fImage").value = "";
       sync();
     });
 
@@ -466,7 +506,9 @@
       btn.textContent = "Готовим PNG…";
 
       try {
-        await document.fonts && document.fonts.ready;
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
 
         const canvas = await html2canvas(poster, {
           scale: 2,
