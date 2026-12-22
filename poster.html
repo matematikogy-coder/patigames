@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор афиш — ПатиГеймс</title>
+  <link rel="icon" href="logo.jpg">
+
+  <style>
+    :root {
+      --bg: #0f1220;
+      --card: #1a1f33;
+      --text: #eef1f7;
+      --muted: #9aa5be;
+      --accent: #f59e0b;
+      --accent-2: #8b5cf6;
+      --border: #2b3350;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(139, 92, 246, 0.18), transparent 60%),
+        radial-gradient(700px 400px at 0% 10%, rgba(245, 158, 11, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .field input[type="text"],
+    .field input[type="date"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      background: #12172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.95rem;
+    }
+
+    .field textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .field input[type="file"] {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0d12;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hint {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* Превью */
+    .preview-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .preview-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .poster-wrap {
+      width: 540px;
+      height: 675px;
+      overflow: hidden;
+      border-radius: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+      flex: 0 0 auto;
+    }
+
+    .poster {
+      width: 540px;
+      height: 675px;
+      position: relative;
+      overflow: hidden;
+      padding: 34px 34px 26px;
+      display: flex;
+      flex-direction: column;
+      color: #eef1f7;
+      background:
+        radial-gradient(420px 320px at 88% 0%, rgba(139, 92, 246, 0.42), transparent 68%),
+        radial-gradient(380px 300px at 0% 18%, rgba(245, 158, 11, 0.28), transparent 68%),
+        #121626;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .poster-logo {
+      height: 58px;
+      width: auto;
+      border-radius: 10px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 18px;
+      align-self: flex-start;
+      object-fit: contain;
+    }
+
+    .poster-kicker {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #c7d0e2;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .poster-kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+    }
+
+    .poster-title {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 10px;
+      font-size: 38px;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .poster-date {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 4px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #f59e0b;
+      line-height: 1.15;
+    }
+
+    .poster-time {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .poster-desc {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 12px;
+      font-size: 15px;
+      line-height: 1.4;
+      color: #c7d0e2;
+    }
+
+    .poster-note {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      align-self: flex-start;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .poster-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12.5px;
+      color: #9aa5be;
+      line-height: 1.45;
+    }
+
+    .poster-footer strong {
+      color: #eef1f7;
+    }
+
+    @media (max-width: 1040px) {
+      .layout { grid-template-columns: 1fr; }
+      .preview-col { align-items: flex-start; }
+      .poster-wrap { max-width: 100%; overflow-x: auto; }
+    }
+
+    @media (max-width: 600px) {
+      .poster-wrap {
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+      }
+      .poster {
+        width: 540px;
+        transform-origin: top left;
+        transform: scale(calc(100vw / 540));
+      }
+      .poster-wrap {
+        height: calc(675px * (100vw / 540));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <h1>Генератор афиш</h1>
+    <p class="lead">
+      Заполните поля — превью обновится сразу. Нажмите «Скачать PNG», чтобы получить картинку 1080×1350 для ВК и сторис.
+    </p>
+
+    <div class="layout">
+      <div class="panel">
+        <div class="field">
+          <label for="fTitle">Заголовок</label>
+          <input type="text" id="fTitle" value="Игротека выходного дня">
+        </div>
+
+        <div class="field">
+          <label for="fDate">Дата</label>
+          <input type="text" id="fDate" value="Суббота, 21 декабря">
+        </div>
+
+        <div class="field">
+          <label for="fTime">Время</label>
+          <input type="text" id="fTime" value="12:00–22:00">
+        </div>
+
+        <div class="field">
+          <label for="fDesc">Описание</label>
+          <textarea id="fDesc">300+ настольных игр, игромастер, новинки и любимая классика. Приходите одни или компанией.</textarea>
+        </div>
+
+        <div class="field">
+          <label for="fNote">Плашка (цена / примечание)</label>
+          <input type="text" id="fNote" value="Вход 350 ₽ · полный день 500 ₽">
+        </div>
+
+        <div class="field">
+          <label for="fPlace">Адрес</label>
+          <input type="text" id="fPlace" value="ул. Чичерина, 28, 2 этаж">
+        </div>
+
+        <div class="field">
+          <label for="fLogo">Логотип (необязательно)</label>
+          <input type="file" id="fLogo" accept="image/*">
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="downloadBtn">Скачать PNG</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">Сбросить</button>
+        </div>
+
+        <p class="hint">
+          PNG сохранится в папку «Загрузки». Если картинка не скачивается — проверьте, что открыто через Live Server или GitHub Pages, а не как file://.
+        </p>
+      </div>
+
+      <div class="preview-col">
+        <div class="preview-label">Превью</div>
+
+        <div class="poster-wrap">
+          <div class="poster" id="poster">
+            <img src="logo.jpg" alt="ПатиГеймс" class="poster-logo" id="pvLogo">
+
+            <div class="poster-kicker">ПатиГеймс · Оренбург</div>
+
+            <h2 class="poster-title" id="pvTitle">Игротека выходного дня</h2>
+
+            <p class="poster-date" id="pvDate">Суббота, 21 декабря</p>
+            <p class="poster-time" id="pvTime">12:00–22:00</p>
+
+            <p class="poster-desc" id="pvDesc">300+ настольных игр, игромастер, новинки и любимая классика. Приходите одни или компанией.</p>
+
+            <div class="poster-note" id="pvNote">Вход 350 ₽ · полный день 500 ₽</div>
+
+            <div class="poster-footer">
+              <strong id="pvPlace">ул. Чичерина, 28, 2 этаж</strong><br>
+              patigames.ru · +7 (922) 806-72-57
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    const fields = {
+      title: document.getElementById("fTitle"),
+      date: document.getElementById("fDate"),
+      time: document.getElementById("fTime"),
+      desc: document.getElementById("fDesc"),
+      note: document.getElementById("fNote"),
+      place: document.getElementById("fPlace")
+    };
+
+    const pv = {
+      title: document.getElementById("pvTitle"),
+      date: document.getElementById("pvDate"),
+      time: document.getElementById("pvTime"),
+      desc: document.getElementById("pvDesc"),
+      note: document.getElementById("pvNote"),
+      place: document.getElementById("pvPlace"),
+      logo: document.getElementById("pvLogo")
+    };
+
+    function sync() {
+      pv.title.textContent = fields.title.value || " ";
+      pv.date.textContent = fields.date.value || " ";
+      pv.time.textContent = fields.time.value || " ";
+      pv.desc.textContent = fields.desc.value || " ";
+      pv.note.textContent = fields.note.value || " ";
+      pv.place.textContent = fields.place.value || " ";
+      pv.note.style.display = fields.note.value.trim() ? "inline-block" : "none";
+    }
+
+    Object.values(fields).forEach((el) => {
+      el.addEventListener("input", sync);
+    });
+
+    document.getElementById("fLogo").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pv.logo.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      fields.title.value = "Игротека выходного дня";
+      fields.date.value = "Суббота, 21 декабря";
+      fields.time.value = "12:00–22:00";
+      fields.desc.value = "300+ настольных игр, игромастер, новинки и любимая классика. Приходите одни или компанией.";
+      fields.note.value = "Вход 350 ₽ · полный день 500 ₽";
+      fields.place.value = "ул. Чичерина, 28, 2 этаж";
+      pv.logo.src = "logo.jpg";
+      document.getElementById("fLogo").value = "";
+      sync();
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("downloadBtn");
+      const poster = document.getElementById("poster");
+
+      if (typeof html2canvas === "undefined") {
+        alert("Библиотека для экспорта не загрузилась. Проверьте интернет и обновите страницу.");
+        return;
+      }
+
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = "Готовим PNG…";
+
+      try {
+        await document.fonts && document.fonts.ready;
+
+        const canvas = await html2canvas(poster, {
+          scale: 2,
+          backgroundColor: "#121626",
+          useCORS: true,
+          logging: false
+        });
+
+        const link = document.createElement("a");
+        link.download = "patigames-poster.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } catch (error) {
+        console.error(error);
+        alert("Не удалось создать PNG. Попробуйте ещё раз или откройте страницу через Live Server.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    });
+
+    sync();
+  </script>
+</body>
+</html>
