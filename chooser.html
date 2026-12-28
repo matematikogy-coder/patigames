@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Подбор настольной игры в клубе ПатиГеймс: выберите количество игроков, настроение и сложность.">
+  <title>Какую игру выбрать — ПатиГеймс</title>
+  <link rel="icon" href="logo.jpg">
+
+  <style>
+    :root {
+      --bg: #121626;
+      --bg-soft: #171c2f;
+      --card: #1c2237;
+      --text: #eef1f7;
+      --muted: #9aa5be;
+      --accent: #f59e0b;
+      --accent-2: #8b5cf6;
+      --border: #2c3552;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --max-width: 1080px;
+      --header-bg: rgba(18, 22, 38, 0.82);
+      --header-bg-solid: rgba(18, 22, 38, 0.98);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f7fc;
+      --bg-soft: #eef1f8;
+      --card: #ffffff;
+      --text: #1a1f2e;
+      --muted: #5a6478;
+      --accent: #d97706;
+      --accent-2: #7c3aed;
+      --border: #dde2ee;
+      --shadow: 0 12px 32px rgba(20, 30, 60, 0.12);
+      --header-bg: rgba(255, 255, 255, 0.85);
+      --header-bg-solid: rgba(255, 255, 255, 0.98);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
+        radial-gradient(700px 400px at 0% 10%, rgba(245, 158, 11, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    html[data-theme="light"] body {
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(124, 58, 237, 0.10), transparent 60%),
+        radial-gradient(700px 400px at 0% 10%, rgba(217, 119, 6, 0.08), transparent 60%),
+        var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 84px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .brand-logo { height: 64px; width: auto; border-radius: 10px; }
+    .brand-fallback { color: var(--text); }
+    .brand-fallback span { color: var(--accent); }
+
+    .nav { display: flex; align-items: center; gap: 18px; }
+    .nav a { color: var(--muted); font-size: 0.93rem; transition: color 0.2s ease; }
+    .nav a:hover { color: var(--text); }
+    .nav a.active { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0d12;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.22);
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); box-shadow: none; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      cursor: pointer;
+    }
+    .nav-toggle span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.2s ease, opacity 0.2s ease; }
+    .nav-toggle.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+
+    section { padding: 48px 0 64px; }
+    .section-head { margin-bottom: 24px; }
+    .section-kicker { color: var(--accent); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 800; margin-bottom: 8px; }
+    h2.section-title { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.01em; }
+    .muted { color: var(--muted); }
+
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; font-size: 0.88rem; color: var(--muted); }
+    .breadcrumbs a { color: var(--muted); }
+    .breadcrumbs a:hover { color: var(--accent); }
+    .breadcrumbs span[aria-current="page"] { color: var(--text); }
+
+    .wizard { display: grid; gap: 18px; margin-bottom: 28px; }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    html[data-theme="light"] .chip { background: rgba(20, 30, 60, 0.04); }
+
+    .chip:hover { border-color: var(--accent); }
+
+    .chip.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #0b0d12;
+      font-weight: 800;
+    }
+
+    .results-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 16px;
+    }
+
+    .results-title { margin: 0; font-size: 1.25rem; }
+    .results-sub { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .game-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    html[data-theme="light"] .tag { background: rgba(20, 30, 60, 0.04); }
+
+    .tag.accent {
+      color: var(--accent);
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .game-card h3 { margin: 0; font-size: 1.1rem; }
+    .game-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .game-why {
+      margin-top: 2px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .empty-state {
+      padding: 24px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .footer { border-top: 1px solid var(--border); padding: 26px 0 34px; color: var(--muted); font-size: 0.88rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+    @media (max-width: 900px) {
+      .result-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { min-height: 72px; }
+      .brand-logo { height: 52px; }
+      .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px; background: var(--header-bg-solid); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 1rem; }
+      .nav a:last-child { border-bottom: 0; }
+      .header-inner .nav-toggle { display: flex; }
+      .header-inner > .btn { display: none; }
+      section { padding: 36px 0 48px; }
+    }
+
+    @media print {
+      .header, .footer, .theme-toggle, .breadcrumbs, .wizard { display: none !important; }
+      body { background: #fff; color: #000; }
+      .game-card { break-inside: avoid; border-color: #ccc; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="ПатиГеймс" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+        <span class="brand-fallback" style="display:none;">Пати<span>Геймс</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="index.html#about">О клубе</a>
+        <a href="index.html#schedule">Расписание</a>
+        <a href="events.html">События</a>
+        <a href="index.html#pricing">Цены</a>
+        <a href="index.html#gallery">Галерея</a>
+        <a href="rental.html">Аренда</a>
+        <a href="chooser.html" class="active">Подбор игры</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему">☀️</button>
+      <a href="index.html#pricing" class="btn">Забронировать</a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span aria-hidden="true">→</span>
+          <span aria-current="page">Подбор игры</span>
+        </nav>
+
+        <div class="section-head">
+          <div class="section-kicker">Навигатор по играм</div>
+          <h2 class="section-title">Что выбрать из нашей коллекции?</h2>
+          <p class="muted" style="margin-top:8px;">
+            Ответьте на 3 вопроса — подберём игры из «ПатиГеймс» под вашу компанию и настроение. Если совсем не знаете, с чего начать — просто спросите игромастера.
+          </p>
+        </div>
+
+        <div class="wizard">
+          <div class="step-card">
+            <h3 class="step-title"><span class="step-num">1</span> Сколько будет игроков?</h3>
+            <div class="chips" data-group="players">
+              <button type="button" class="chip" data-value="1">Я один (соло)</button>
+              <button type="button" class="chip" data-value="2">Нас двое</button>
+              <button type="button" class="chip" data-value="3-4">3–4 человека</button>
+              <button type="button" class="chip active" data-value="5+">Большая компания (5+)</button>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <h3 class="step-title"><span class="step-num">2</span> Какой настрой / жанр?</h3>
+            <div class="chips" data-group="mood">
+              <button type="button" class="chip active" data-value="party">Повеселиться и пошуметь</button>
+              <button type="button" class="chip" data-value="detective">Детектив и логика</button>
+              <button type="button" class="chip" data-value="family">Уютная семейная</button>
+              <button type="button" class="chip" data-value="coop">Кооператив: все против игры</button>
+              <button type="button" class="chip" data-value="strategy">Стратегия и евро</button>
+              <button type="button" class="chip" data-value="duel">Дуэль для двоих</button>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <h3 class="step-title"><span class="step-num">3</span> Насколько сложно?</h3>
+            <div class="chips" data-group="complexity">
+              <button type="button" class="chip" data-value="easy">Просто, с ходу</button>
+              <button type="button" class="chip active" data-value="medium">Средне</button>
+              <button type="button" class="chip" data-value="hard">Хочу посерьёзнее</button>
+              <button type="button" class="chip" data-value="any">Не важно</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-head">
+          <div>
+            <h3 class="results-title">Подходящие игры</h3>
+            <p class="results-sub" id="resultsSub"></p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost" id="resetBtn">Сбросить</button>
+            <a href="rental.html" class="btn btn-ghost">Весь каталог →</a>
+          </div>
+        </div>
+
+        <div class="result-grid" id="resultGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>
+          Под такие параметры пока ничего не подобралось. Попробуйте изменить фильтры или спросите игромастера — он подберёт вручную.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> ПатиГеймс · Подбор игры</span>
+      <span><a href="index.html">← На главную</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTvtD-oaol6qJGvM0wN9OzW522VP1_3sAG76IwtmGM6-xIRhcMEIeRYSIBAie241x0FxXg8Hvw5PVmB/pub?output=csv";
+
+    const state = { players: "5+", mood: "party", complexity: "medium" };
+
+    const resultGrid = document.getElementById("resultGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resultsSub = document.getElementById("resultsSub");
+
+    let GAMES = [];
+
+    function escHtml(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function parseBool(value) {
+      const v = String(value ?? "").trim().toUpperCase();
+      return v === "TRUE" || v === "1" || v === "ДА";
+    }
+
+    function playersMatch(g, sel) {
+      const min = Number(g.minPlayers) || 1;
+      const max = Number(g.maxPlayers) || min;
+      if (sel === "1") return min <= 1;
+      if (sel === "2") return min <= 2 && max >= 2;
+      if (sel === "3-4") return min <= 4 && max >= 3;
+      if (sel === "5+") return max >= 5;
+      return true;
+    }
+
+    function moodMatch(g, sel) {
+      const genres = String(g.genre || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+      const min = Number(g.minPlayers) || 1;
+      const max = Number(g.maxPlayers) || min;
+
+      if (sel === "party") return genres.includes("party") || genres.includes("quiz") || genres.includes("card");
+      if (sel === "detective") return genres.includes("detective");
+      if (sel === "family") return genres.includes("family") || genres.includes("children");
+      if (sel === "coop") return genres.includes("coop") || genres.includes("horror") || genres.includes("rpg");
+      if (sel === "strategy") return genres.includes("strategy") || genres.includes("wargame") || genres.includes("abstract");
+      if (sel === "duel") return min === 2 && max === 2;
+      return true;
+    }
+
+    function complexityMatch(g, sel) {
+      if (sel === "any") return true;
+      return String(g.complexity || "").toLowerCase() === sel;
+    }
+
+    function render() {
+      let list = GAMES.filter((g) => {
+        if (!g.rentable) return false;
+        if (!playersMatch(g, state.players)) return false;
+        if (!moodMatch(g, state.mood)) return false;
+        if (!complexityMatch(g, state.complexity)) return false;
+        return true;
+      });
+
+      if (!list.length && state.complexity !== "any") {
+        list = GAMES.filter((g) => {
+          if (!g.rentable) return false;
+          if (!playersMatch(g, state.players)) return false;
+          if (!moodMatch(g, state.mood)) return false;
+          return true;
+        });
+      }
+
+      const seen = new Set();
+      list = list.filter((g) => {
+        if (seen.has(g.title)) return false;
+        seen.add(g.title);
+        return true;
+      });
+
+      list.sort((a, b) => String(a.title).localeCompare(String(b.title), "ru", { sensitivity: "base" }));
+
+      const limited = list.slice(0, 8);
+
+      resultsSub.textContent = limited.length
+        ? `Нашли ${limited.length} ${limited.length === 1 ? "игру" : "игр"} из коллекции клуба.`
+        : "";
+
+      if (!limited.length) {
+        resultGrid.innerHTML = "";
+        emptyState.hidden = false;
+        return;
+      }
+
+      emptyState.hidden = true;
+      resultGrid.innerHTML = limited.map((g) => {
+        const players = `${g.minPlayers ?? "?"}–${g.maxPlayers ?? "?"} игроков`;
+        const time = g.playTimeLabel || (g.playTimeMin ? `${g.playTimeMin} мин` : "");
+        const age = g.age || "";
+        const firstGenre = String(g.genre || "").split(",")[0].trim();
+        const complexityLabel = g.complexity === "easy" ? "Просто" : g.complexity === "medium" ? "Средне" : g.complexity === "hard" ? "Сложно" : "";
+
+        const tags = [
+          firstGenre ? `<span class="tag accent">${escHtml(firstGenre)}</span>` : "",
+          `<span class="tag">${escHtml(players)}</span>`,
+          time ? `<span class="tag">${escHtml(time)}</span>` : "",
+          age ? `<span class="tag">${escHtml(age)}</span>` : "",
+          complexityLabel ? `<span class="tag">${escHtml(complexityLabel)}</span>` : ""
+        ].filter(Boolean).join("");
+
+        return `
+          <article class="game-card">
+            <div class="game-tags">${tags}</div>
+            <h3>${escHtml(g.title)}</h3>
+            <p>${escHtml(g.description || "")}</p>
+            <p class="game-why">Из коллекции «ПатиГеймс» — подходит под ваш запрос.</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".chips").forEach((group) => {
+      const key = group.dataset.group;
+      group.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          group.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[key] = btn.dataset.value;
+          render();
+        });
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.players = "5+";
+      state.mood = "party";
+      state.complexity = "medium";
+      document.querySelectorAll(".chips").forEach((group) => {
+        group.querySelectorAll(".chip").forEach((b) => {
+          b.classList.toggle("active", b.dataset.value === state[group.dataset.group]);
+        });
+      });
+      render();
+    });
+
+    async function loadGames() {
+      try {
+        if (typeof Papa === "undefined") throw new Error("Papa Parse не загрузился");
+        const response = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const csvText = await response.text();
+
+        const result = Papa.parse(csvText, {
+          header: true,
+          skipEmptyLines: true,
+          delimiter: "",
+          transformHeader: (h) => h.replace(/^\uFEFF/, "").trim(),
+        });
+
+        GAMES = result.data.map((row) => ({
+          id: String(row.id || "").trim(),
+          title: String(row.title || "").trim(),
+          image: String(row.image || "").trim(),
+          description: String(row.description || "").trim(),
+          size: String(row.size || "").trim(),
+          rentable: parseBool(row.rentable),
+          available: parseBool(row.available),
+          rentPrice: Number(row.rentPrice) || 0,
+          deposit: Number(row.deposit) || 0,
+          minPlayers: Number(row.minPlayers) || 1,
+          maxPlayers: Number(row.maxPlayers) || 1,
+          playTimeMin: Number(row.playTimeMin) || 0,
+          playTimeLabel: String(row.playTimeLabel || "").trim(),
+          age: String(row.age || "").trim(),
+          genre: String(row.genre || "").trim(),
+          complexity: String(row.complexity || "").trim(),
+        }));
+
+        render();
+      } catch (error) {
+        console.error("Не удалось загрузить игры:", error);
+        emptyState.hidden = false;
+        emptyState.textContent = "Не удалось загрузить каталог игр. Проверьте, что games.csv лежит рядом с chooser.html, и обновите страницу.";
+      }
+    }
+
+    loadGames();
+
+    // Тема
+    (function () {
+      const KEY = "pg-theme";
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      if (!toggle) return;
+      function apply(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.textContent = theme === "light" ? "🌙" : "☀️";
+      }
+      const saved = localStorage.getItem(KEY);
+      const initial = (saved === "light" || saved === "dark") ? saved : "dark";
+      apply(initial);
+      toggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        localStorage.setItem(KEY, next);
+        apply(next);
+      });
+    })();
+
+    // Бургер
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.querySelector(".nav");
+    if (navToggle && mainNav) {
+      const closeNav = () => {
+        mainNav.classList.remove("open");
+        navToggle.classList.remove("active");
+        navToggle.setAttribute("aria-expanded", "false");
+      };
+      navToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+        navToggle.classList.toggle("active", isOpen);
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      mainNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeNav(); });
+    }
+  </script>
+</body>
+</html>
