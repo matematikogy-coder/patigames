@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Генератор афиш — ПатиГеймс</title>
   <link rel="icon" href="logo.jpg">
+  <meta name="robots" content="noindex, nofollow">
 
   <style>
     :root {
@@ -38,16 +39,9 @@
       padding: 28px 20px 60px;
     }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-    }
+    h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2rem); }
 
-    .lead {
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 0.95rem; }
 
     .layout {
       display: grid;
@@ -64,16 +58,9 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
     }
 
-    .field {
-      display: grid;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
 
-    .field label {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .field label { font-size: 0.85rem; color: var(--muted); }
 
     .field input[type="text"],
     .field input[type="date"],
@@ -89,15 +76,9 @@
       font-size: 0.95rem;
     }
 
-    .field textarea {
-      min-height: 74px;
-      resize: vertical;
-    }
+    .field textarea { min-height: 74px; resize: vertical; }
 
-    .field input[type="file"] {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+    .field input[type="file"] { color: var(--muted); font-size: 0.85rem; }
 
     .btn {
       display: inline-flex;
@@ -118,23 +99,36 @@
     .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn:active { transform: translateY(0); }
 
-    .btn-ghost {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .btn-small { padding: 7px 12px; font-size: 0.8rem; }
+
+    .hint { margin: 12px 0 0; color: var(--muted); font-size: 0.82rem; }
+
+    /* Управление картинкой */
+    #imageControls {
+      margin-top: 6px;
+      padding: 12px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
     }
 
-    .btn-row {
+    .crop-row { display: grid; gap: 8px; margin-top: 6px; }
+
+    .crop-row label {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    .hint {
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size: 0.82rem;
+    .crop-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
     }
 
     /* Превью */
@@ -145,10 +139,7 @@
       gap: 14px;
     }
 
-    .preview-label {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+    .preview-label { color: var(--muted); font-size: 0.85rem; }
 
     .poster-wrap {
       width: 540px;
@@ -251,13 +242,16 @@
     .poster-image {
       display: none;
       width: 100%;
-      height: 220px;
-      object-fit: cover;
+      height: 300px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       margin: 0 0 10px;
       position: relative;
       z-index: 1;
+      background-size: cover;
+      background-position: 50% 50%;
+      background-repeat: no-repeat;
+      overflow: hidden;
     }
 
     .poster-note {
@@ -290,9 +284,7 @@
       line-height: 1.45;
     }
 
-    .poster-footer strong {
-      color: #eef1f7;
-    }
+    .poster-footer strong { color: #eef1f7; }
 
     .poster-footer-logo {
       height: 44px;
@@ -330,7 +322,7 @@
   <div class="wrap">
     <h1>Генератор афиш</h1>
     <p class="lead">
-      Заполните поля — превью обновится сразу. Можно добавить картинку (обложку игры или фото зала). Нажмите «Скачать PNG», чтобы получить картинку 1080×1350 для ВК и сторис.
+      Заполните поля — превью обновится сразу. Можно добавить картинку (обложку игры или фото зала), выбрать её видимую часть ползунками. Нажмите «Скачать PNG», чтобы получить картинку 1080×1350 для ВК и сторис.
     </p>
 
     <div class="layout">
@@ -375,6 +367,25 @@
           <input type="file" id="fImage" accept="image/*">
         </div>
 
+        <div id="imageControls" style="display:none;">
+          <label>Видимая часть картинки</label>
+          <div class="crop-row">
+            <label>Горизонталь
+              <input type="range" id="fPosX" min="0" max="100" value="50">
+            </label>
+            <label>Вертикаль
+              <input type="range" id="fPosY" min="0" max="100" value="50">
+            </label>
+          </div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="button" class="btn btn-ghost btn-small" data-pos="50 50">Центр</button>
+            <button type="button" class="btn btn-ghost btn-small" data-pos="50 0">Верх</button>
+            <button type="button" class="btn btn-ghost btn-small" data-pos="50 100">Низ</button>
+            <button type="button" class="btn btn-ghost btn-small" data-pos="0 50">Лево</button>
+            <button type="button" class="btn btn-ghost btn-small" data-pos="100 50">Право</button>
+          </div>
+        </div>
+
         <div class="btn-row">
           <button type="button" class="btn" id="downloadBtn">Скачать PNG</button>
           <button type="button" class="btn btn-ghost" id="resetBtn">Сбросить</button>
@@ -399,7 +410,7 @@
 
             <p class="poster-desc" id="pvDesc">300+ настольных игр, игромастер, новинки и любимая классика. Приходите одни или компанией.</p>
 
-            <img src="" alt="" class="poster-image" id="pvImage">
+            <div class="poster-image" id="pvImage"></div>
 
             <div class="poster-note" id="pvNote">Вход 350 ₽ · полный день 500 ₽</div>
 
@@ -438,6 +449,10 @@
       image: document.getElementById("pvImage")
     };
 
+    const imageControls = document.getElementById("imageControls");
+    const fPosX = document.getElementById("fPosX");
+    const fPosY = document.getElementById("fPosY");
+
     function sync() {
       pv.title.textContent = fields.title.value || " ";
       pv.date.textContent = fields.date.value || " ";
@@ -448,8 +463,24 @@
       pv.note.style.display = fields.note.value.trim() ? "inline-block" : "none";
     }
 
+    function applyImagePosition() {
+      pv.image.style.backgroundPosition = `${fPosX.value}% ${fPosY.value}%`;
+    }
+
     Object.values(fields).forEach((el) => {
       el.addEventListener("input", sync);
+    });
+
+    fPosX.addEventListener("input", applyImagePosition);
+    fPosY.addEventListener("input", applyImagePosition);
+
+    document.querySelectorAll("[data-pos]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [x, y] = btn.dataset.pos.split(" ");
+        fPosX.value = x;
+        fPosY.value = y;
+        applyImagePosition();
+      });
     });
 
     document.getElementById("fLogo").addEventListener("change", (e) => {
@@ -464,15 +495,22 @@
 
     document.getElementById("fImage").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
+
       if (!file) {
         pv.image.style.display = "none";
-        pv.image.src = "";
+        pv.image.style.backgroundImage = "";
+        imageControls.style.display = "none";
         return;
       }
+
       const reader = new FileReader();
       reader.onload = () => {
-        pv.image.src = reader.result;
+        pv.image.style.backgroundImage = `url("${reader.result}")`;
         pv.image.style.display = "block";
+        imageControls.style.display = "block";
+        fPosX.value = 50;
+        fPosY.value = 50;
+        applyImagePosition();
       };
       reader.readAsDataURL(file);
     });
@@ -484,11 +522,18 @@
       fields.desc.value = "300+ настольных игр, игромастер, новинки и любимая классика. Приходите одни или компанией.";
       fields.note.value = "Вход 350 ₽ · полный день 500 ₽";
       fields.place.value = "ул. Чичерина, 28, 2 этаж";
+
       pv.logo.src = "logo.jpg";
+
       pv.image.style.display = "none";
-      pv.image.src = "";
+      pv.image.style.backgroundImage = "";
+      imageControls.style.display = "none";
+      fPosX.value = 50;
+      fPosY.value = 50;
+
       document.getElementById("fLogo").value = "";
       document.getElementById("fImage").value = "";
+
       sync();
     });
 
